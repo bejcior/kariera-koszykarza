@@ -63,6 +63,8 @@ Kod (nazwy, komentarze, komunikaty testu) jest po angielsku. Po polsku celowo zo
 - tytuły trofeów (np. „Król strzelców …”) – trafiają do zapisu, a `trophyArtName` rozpoznaje po nich rysunek,
 - kody ręki rzucającej `P`/`L` – są zapisane w stanie `S`.
 
+**Układ na komputerze.** Na końcu `css/style.css` jest blok `@media (min-width:880px) and (min-height:600px)`, który dopasowuje każdy ekran do wysokości okna, żeby strona się nie przewijała. Wiersze osi siedzą w `.rows` z `style="--rows:N"` (liczba wierszy wieku z `timelineHtml`), a ich wysokość liczy CSS z jednostek kontenera (`cqh`) – od 42 px do 16 px. Przewijać się wewnątrz mogą tylko: oś przy rozwiniętym rozpisie sezonów, lewa kolumna przy bardzo długiej decyzji i lista klubów w podsumowaniu przy kilkunastu klubach. Przy zmianach wyglądu sprawdź rozdzielczości 1366×768, 1536×864 i 1920×1080 oraz telefon (390 px), który ma osobny, przewijany układ.
+
 ## Najważniejsze mechaniki
 
 - **OVR i POT**: start OVR 50, potencjał losowany 60–96. Do 28 lat zawodnik co sezon odrabia część dystansu do POT (szybciej przy dużej liczbie minut), potem spadek. Przełomowy sezon +2–4 POT, ława −2–3 POT. Wydarzenia w młodym wieku zmieniają POT o połowę zmiany OVR.

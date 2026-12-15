@@ -38,6 +38,10 @@ Test rozgrywa losowe kariery bez przeglądarki i sprawdza m.in.:
 - zasadę 65 meczów dla nagród indywidualnych w NBA,
 - czy zapis gry da się zserializować.
 
+## Wygląd
+
+Na komputerze każdy ekran mieści się w oknie przeglądarki bez przewijania strony (oś kariery zagęszcza wiersze, gdy sezonów jest dużo). Na telefonie karta zawodnika i oś kariery są w osobnych zakładkach.
+
 ## Sterowanie
 
 - `1`–`9` – wybór opcji
