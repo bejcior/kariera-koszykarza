@@ -115,6 +115,7 @@ main{padding:28px 0 56px}
 .ended .actions{justify-content:center;margin-top:0}
 
 .timeline{display:grid;align-content:start;gap:4px;font-size:14px}
+.rows{display:grid;align-content:start;gap:4px}
 .trow{display:grid;grid-template-columns:38px minmax(0,1fr) 44px 40px 52px 44px 40px;gap:6px;align-items:center;min-height:42px;padding:4px 8px;border-radius:12px}
 .trow.head{min-height:24px;font-size:11px;font-weight:800;color:var(--mute)}
 .trow.done,.trow.now{background:var(--raised)}
@@ -387,13 +388,14 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:880px) and (min-height:600px){
   body{display:flex;flex-direction:column;height:100vh;height:100dvh}
   .top{flex:none}
-  main{flex:1;min-height:0;display:flex;padding:14px 0}
+  .top .wrap{min-height:52px}
+  main{flex:1;min-height:0;display:flex;padding:8px 0 4px}
   main>.wrap{flex:1;max-width:1320px;min-height:0;display:flex;flex-direction:column}
   main>.wrap>section:not(.hidden){flex:1;min-height:0}
   .intro{align-content:center}
 
   #s-career:not(.hidden){display:flex;flex-direction:column}
-  .board{flex:1;min-height:0;gap:18px;padding:16px;grid-template-columns:clamp(380px,40%,520px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .board{flex:1;min-height:0;gap:18px;padding:12px 14px;grid-template-columns:clamp(380px,40%,520px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
   /* safety net for rare, very long decisions; tooltips are kept inside by placeTip */
   #side{min-height:0;overflow:hidden auto}
   #s-career .note{margin-top:6px;font-size:12px}
@@ -410,4 +412,20 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .outcome{padding:4px 8px;font-size:12px}
   .opt .badge{width:40px;height:40px;font-size:13px}
   .ended{padding:12px 0 4px}
+
+  .timeline{display:flex;flex-direction:column;min-height:0}
+  .timeline>*{flex:none}
+  /* The rows share the free height: each gets 1/N of it, between 16px (the smallest legible row,
+     needed for a full 25-season career on a 768px-high laptop) and the old 42px.
+     Expanded seasons don't fit by design, so only then the rows scroll inside the timeline. */
+  .timeline>.rows{flex:1;min-height:0;overflow-y:auto;container-type:size;gap:2px}
+  .rows>.trow{--row-h:clamp(16px,(100cqh - (var(--rows) - 1) * 2px) / var(--rows),42px);height:var(--row-h);min-height:0;padding-block:0;line-height:1.2;font-size:clamp(11px,calc(6px + var(--row-h) / 5),14px)}
+  .rows>.trow .age{height:min(32px,calc(var(--row-h) - 4px))}
+  .rows>.trow .o{height:min(24px,calc(var(--row-h) - 4px))}
+  .rows>.trow .cname .badge{width:min(24px,calc(var(--row-h) - 4px));height:min(24px,calc(var(--row-h) - 4px))}
+  .rows>.trow .row-cups svg{width:auto;height:min(20px,calc(var(--row-h) - 4px))}
+  .trow.head{min-height:20px}
+  .trow.nat{margin-top:6px;padding-top:6px;min-height:30px}
+  .tnote{margin-top:4px;font-size:11px}
+  .rows .seasons{margin-top:-2px}
 }

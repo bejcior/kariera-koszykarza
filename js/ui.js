@@ -252,14 +252,19 @@ function timelineHtml() {
 
   const next = S.simulating ? S.rows[S.rows.length - 1].age + S.step : S.age + S.step;
   let future = '';
+  let futureCount = 0;
   if (!S.ended) {
     for (let age = next; age < END_AGE; age += S.step) {
       future += `<div class="trow"><span class="age">${age}</span><span></span><span></span><span></span><span></span><span></span><span></span></div>`;
+      futureCount++;
     }
   }
 
+  // On desktop the age rows shrink to fit the window; CSS needs their count for that.
+  const rowCount = S.rows.length + (current ? 1 : 0) + futureCount;
+  const rows = `<div class="rows" style="--rows:${rowCount}">${played}${current}${future}</div>`;
   const nat = `<div class="trow nat"><span>${flag(S.country)}</span><span class="cname"><span>${country().name}</span></span><span></span>${statCells(S.nat, false, 'nat')}</div>`;
-  return head + played + current + future + nat + '<p class="tnote">M – mecze w sezonach. PPG, RPG i APG to średnie punktów, zbiórek i asyst na mecz.</p>';
+  return head + rows + nat + '<p class="tnote">M – mecze w sezonach. PPG, RPG i APG to średnie punktów, zbiórek i asyst na mecz.</p>';
 }
 
 // ---------- Summary screen ----------
