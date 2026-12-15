@@ -1,6 +1,6 @@
-// Widok: ekrany startu, tworzenia zawodnika, kariery i podsumowania; zapis gry i obsługa zdarzeń.
+// UI: intro, player creation, career and summary screens; saving and event handling.
 
-// ---------- Widok: start i tożsamość ----------
+// ---------- Intro and identity screens ----------
 
 function renderIntro() {
   const saved = loadGame();
@@ -40,7 +40,7 @@ function renderIdentity() {
   $('#confirm').disabled = missing.length > 0;
 }
 
-// ---------- Widok: kariera ----------
+// ---------- Career screen ----------
 
 function toneOf(outcome) {
   const sign = outcome.d || outcome.agent || outcome.pot || 0;
@@ -88,7 +88,7 @@ let shownClub = null;
 let shownYears = null;
 let shownBar = null;
 
-// Kropki pokazują pozostałe lata kontraktu; ta, która właśnie zniknęła, gaśnie.
+// Dots show the contract years left; the one just used up fades out.
 function contractPips() {
   const years = Math.max(0, S.contract?.years || 0);
   const lost = shownYears !== null && shownYears > years ? Math.min(shownYears, 5) - years : 0;
@@ -106,7 +106,7 @@ function contractLine() {
   return `Kontrakt: ${contractLabel(S.contract)}${contractPips()}`;
 }
 
-// Pasek rozwoju: wypełnienie to obecny OVR, jasne pole to zakres potencjału.
+// Growth bar: the fill is the current OVR, the light area is the scouted POT range.
 function growthBar() {
   const scale = v => clamp((v - 40) / 59 * 100, 0, 100);
   const spread = S.age < 19 ? 4 : S.age < 22 ? 3 : S.age < 25 ? 2 : 0;
@@ -173,7 +173,7 @@ function sideHtml() {
     <div class="decision">${panel}</div>`;
 }
 
-// Liczba, która przy zmianie płynnie odlicza od poprzedniej wartości do nowej.
+// A number that counts from its previous value to the new one when it changes.
 function counter(key, value, format) {
   return `<b data-k="${key}" data-v="${value}" data-f="${format}">${formatValue(value, format)}</b>`;
 }
@@ -188,7 +188,7 @@ function statCells(s, pending = false, key = '', prev = null) {
   if (pending) return '<span class="n">…</span><span class="n">…</span><span class="n">…</span><span class="n">…</span>';
   const g = s.g || 0;
   const avg = v => (g ? v / g : 0);
-  // strzałka przy PPG pokazuje, czy średnia wzrosła względem poprzedniego etapu
+  // the PPG arrow compares the average with the previous stint
   let trend = '';
   if (prev && prev.g && g) {
     const diff = avg(s.pts) - prev.pts / prev.g;
@@ -206,7 +206,6 @@ function rowTrophies(row) {
   return won.length ? `<span class="row-cups">${won.map(t => trophyTile(t.title, t.kind, 1, { size: 20, mini: true })).join('')}</span>` : '';
 }
 
-// Rozwinięty etap: każdy sezon osobno, z trofeami zdobytymi w danym roku.
 const openRows = new Set();
 
 function seasonsHtml(row) {
@@ -263,7 +262,7 @@ function timelineHtml() {
   return head + played + current + future + nat + '<p class="tnote">M – mecze w sezonach. PPG, RPG i APG to średnie punktów, zbiórek i asyst na mecz.</p>';
 }
 
-// ---------- Widok: podsumowanie ----------
+// ---------- Summary screen ----------
 
 function mini(s) {
   return `<div class="mini">
@@ -300,7 +299,7 @@ function resultText() {
   ].join('\n');
 }
 
-// Kopiuje wynik do schowka; gdy przeglądarka odmówi, pokazuje pole z tekstem do ręcznego skopiowania.
+// When the browser refuses clipboard access, fall back to a text box for manual copying.
 function copyResult() {
   const text = resultText();
   const done = () => showToasts([{ kind: 'info', title: 'Skopiowano wynik kariery' }]);
@@ -368,11 +367,11 @@ function summaryHtml() {
     ${copyFallback ? `<textarea class="copy-box" readonly aria-label="Wynik kariery do skopiowania">${esc(copyFallback)}</textarea>` : ''}`;
 }
 
-// ---------- Zapis gry ----------
+// ---------- Saving ----------
 
 const SAVE_KEY = 'kariera-koszykarza-zapis';
 
-// Zapisujemy tylko spokojne momenty: gdy czeka decyzja albo kariera się skończyła.
+// Only save calm moments (a pending decision or a finished career), never mid-simulation.
 function saveGame() {
   if (!S || S.simulating || (!S.decision && !S.ended)) return;
   try {
@@ -393,7 +392,7 @@ function clearSave() {
   try { localStorage.removeItem(SAVE_KEY); } catch {}
 }
 
-// ---------- Render i zdarzenia ----------
+// ---------- Rendering and events ----------
 
 const shownValues = new Map();
 
@@ -436,7 +435,7 @@ function render() {
   renderTempo();
 }
 
-// Podmienia zawartość tylko wtedy, gdy HTML naprawdę się zmienił – oszczędza przebudowę DOM.
+// Swap content only when the HTML really changed, to avoid rebuilding the DOM (and losing focus).
 const renderedHtml = new WeakMap();
 
 function setHtml(el, html) {
@@ -449,7 +448,7 @@ function renderTempo() {
   document.querySelectorAll('#tempo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.speed === speed));
 }
 
-// Na telefonie karta zawodnika i oś kariery są w osobnych zakładkach.
+// On a phone the player card and the career timeline sit in separate tabs.
 let mobileTab = 'side';
 let unseenRow = false;
 
@@ -509,7 +508,7 @@ const actions = {
 
 let picking = false;
 
-// Dymek z nazwą trofeum przesuwamy, żeby nie wychodził poza krawędź ekranu.
+// Shift the trophy tooltip so it doesn't overflow the screen edge.
 function placeTip(e) {
   const tile = e.target.closest?.('.trophy[data-tip]');
   if (!tile) return;
@@ -573,7 +572,7 @@ $('#app').addEventListener('click', e => {
   if (screen !== before) window.scrollTo(0, 0);
 });
 
-// Skróty: 1–9 wybierają opcję, spacja/Enter pomija animację, Esc wraca z negocjacji.
+// Shortcuts: 1–9 pick an option, Space/Enter skips an animation, Esc leaves the negotiation.
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
   const n = Number(e.key);

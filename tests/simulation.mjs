@@ -1,5 +1,5 @@
-// Test symulacyjny: rozgrywa wiele losowych karier bez przeglądarki i sprawdza zasady gry.
-// Uruchomienie: node tests/simulation.mjs [liczba karier]
+// Simulation test: plays many random careers without a browser and checks the game rules.
+// Usage: node tests/simulation.mjs [careers]
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ const CAREERS = Number(process.argv[2]) || 400;
 const root = fileURLToPath(new URL('..', import.meta.url));
 const FILES = ['data.js', 'trophies.js', 'game.js', 'scenes.js', 'ui.js'];
 
-// Atrapa strony: tyle, ile potrzebuje kod gry, żeby się uruchomić bez przeglądarki.
+// Just enough of a fake page for the game code to run without a browser.
 const fakeElement = () => ({
   addEventListener() {}, setAttribute() {}, insertAdjacentHTML() {}, select() {},
   querySelector: () => fakeElement(), querySelectorAll: () => [],
@@ -37,7 +37,7 @@ for (const file of FILES) {
   vm.runInContext(readFileSync(`${root}js/${file}`, 'utf8'), context, { filename: file });
 }
 
-// Sceny z wyborem gracza zastępujemy losowymi decyzjami, a animacje pomijamy.
+// Scenes that wait for the player are replaced with random choices; animations are skipped.
 const test = `
 showRoll = (data, done) => done();
 showReveal = (data, done) => done && done();
@@ -102,7 +102,7 @@ for (let r = 0; r < ${CAREERS}; r++) {
     if (!d || !d.options.length) { fail('brak decyzji w wieku ' + S.age); break; }
     let i = Math.floor(Math.random() * d.options.length);
     const retire = d.options.findIndex(o => o.type === 'retire');
-    // przed 37. rokiem życia gramy dalej, później kończymy karierę
+    // keep playing before 37, retire afterwards
     if (retire >= 0) i = S.age >= 37 ? retire : d.options.findIndex(o => o.type !== 'retire');
     choose(Math.max(0, i));
     sideHtml();

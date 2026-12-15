@@ -1,6 +1,6 @@
-// Logika gry: stan kariery, kontrakty, draft, wymiany, decyzje i symulacja sezonów.
+// Game logic: career state, contracts, draft, trades, decisions and season simulation.
 
-// ---------- Pomocnicze ----------
+// ---------- Helpers ----------
 
 const $ = sel => document.querySelector(sel);
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -14,7 +14,7 @@ const num = v => Math.round(v).toLocaleString('pl-PL');
 const perGame = (total, games) => (games ? total / games : 0).toFixed(1).replace('.', ',');
 const systemReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Tempo animacji wybierane w nagłówku: normalne, szybkie (o połowę krótsze) albo bez animacji.
+// Animation speed picked in the header: normal, fast (half the duration) or off.
 const SPEED_KEY = 'kariera-koszykarza-tempo';
 let speed = (() => { try { return localStorage.getItem(SPEED_KEY) || 'normal'; } catch { return 'normal'; } })();
 let reducedMotion = systemReducedMotion || speed === 'off';
@@ -48,7 +48,6 @@ function isLight(hex) {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   return r * .299 + g * .587 + b * .114 > 160;
 }
-
 
 function ovrClass(v) {
   if (v >= 80) return 'gold';
@@ -86,7 +85,7 @@ function draftYear() {
   return FIRST_YEAR + S.age - START_AGE;
 }
 
-// ---------- Stan ----------
+// ---------- State ----------
 
 let S = null;
 const setup = { mode: 'normal', name: '', number: '23', hand: 'P', arch: null, country: null, pos: null, search: '' };
@@ -114,9 +113,9 @@ function newCareer() {
   S.decision = youthDecision();
 }
 
-// Liceum do 18 lat, NCAA od 18 do 22 lat, maks. 4 sezony i tylko dla amatorów.
-// Do NBA trafiasz tylko przez draft. Kto przeszedł draft bez wyboru albo skończył 23 lata
-// (wiek, w którym draft ma się już za sobą), może podpisać umowę jako wolny agent.
+// High school until 18, NCAA from 18 to 22, at most 4 seasons and amateurs only.
+// The NBA is reachable only through the draft. Players who went undrafted or turned 23
+// (past draft age) may sign as free agents.
 function nbaEligible() {
   return !!S.draft || S.draftTries > 0 || S.age >= 23;
 }
@@ -131,7 +130,7 @@ function clubAllowed(club) {
 
 const isAmateurLeague = league => league === 'HS' || league === 'NCAA';
 
-// ---------- Kontrakty i oferty ----------
+// ---------- Contracts and offers ----------
 
 function salaryFor(club) {
   const base = LEAGUES[club.league].pay * (club.el ? 1.6 : 1);
@@ -144,14 +143,13 @@ function newContract(club, years = randInt(1, 4)) {
   return { years, salary: salaryFor(club) };
 }
 
-// contract === null oznacza, że zawodnik zostaje na obecnej umowie
+// contract === null means the player stays on the current deal
 function clubOption(club, verb, contract, twoWay = null) {
   return { type: 'club', club: club.name, verb, contract, twoWay };
 }
 
-// Młodzi zawodnicy trafiają do G League na kontrakt dwustronny z klubem NBA.
 function offerFor(club, verb = 'Podpisz z') {
-  // kontrakt dwustronny to umowa z klubem NBA, więc też wymaga przejścia przez draft
+  // a two-way contract is a deal with an NBA club, so it also requires going through the draft
   if (club.league === 'GL' && S.age <= 26 && nbaEligible()) {
     return clubOption(club, 'Kontrakt dwustronny', { years: 2, salary: TWO_WAY_SALARY }, club.parent);
   }
@@ -166,7 +164,7 @@ function findOffers(count, low, high, filter = () => true) {
   for (let widen = 0; pool.length < count && widen < 30; widen += 3) {
     pool = CLUBS.filter(c => fits(c) && c.level >= ovr + low - widen && c.level <= ovr + high + widen / 3);
   }
-  // oferty z wyższych lig trafiają wyżej; G League jest odrobinę rzadsza, bo ma 30 drużyn
+  // stronger leagues rank higher; the G League is slightly penalized because its 30 teams would flood the offers
   return pool
     .map(c => ({ c, score: c.level + rand(0, 8) - (c.league === 'GL' ? 3 : 0) }))
     .sort((a, b) => b.score - a.score)
@@ -189,7 +187,7 @@ function rollPick(score) {
   return Math.max(1, Math.round(DRAFT_CENTER(score) + rand(-7, 7)));
 }
 
-// Najsłabsze drużyny wybierają pierwsze, a czwórka z dołu losuje kolejność (loteria).
+// Weakest teams pick first; the bottom four draw their order (lottery).
 function draftOrder() {
   const order = CLUBS.filter(c => c.league === 'NBA')
     .map(c => ({ c, score: c.level + rand(-3, 3) }))
@@ -228,7 +226,7 @@ function draftDecision() {
   };
 }
 
-// Losuje wynik draftu i od razu go zapisuje. Zwraca dane potrzebne do animacji.
+// The result is stored before the ceremony plays, so the animation only shows a settled outcome.
 function runDraft() {
   S.lastDraftAge = S.age;
   S.draftTries += 1;
@@ -245,7 +243,7 @@ function runDraft() {
   S.wasPro = true;
   S.draft = { pick: pickNo, team: team.name, year };
 
-  // późne wybory 2. rundy zaczynają w G League na kontrakcie dwustronnym
+  // late second-round picks start in the G League on a two-way contract
   if (pickNo > 45) {
     const affiliate = CLUBS.find(c => c.parent === team.name);
     S.club = affiliate.name;
@@ -266,7 +264,7 @@ function runDraft() {
   return { year, order, pick: pickNo, team, line: contractLabel(S.contract) };
 }
 
-// ---------- Wymiany i G League ----------
+// ---------- Trades and G League ----------
 
 function tradeTarget() {
   const [target] = findOffers(1, -6, 3, c => c.league === 'NBA');
@@ -303,7 +301,6 @@ function requestTrade(roll) {
   return null;
 }
 
-// Klub NBA może cię wymienić bez pytania.
 function maybeForcedTrade() {
   if (!inNba() || S.contract.years <= 0 || !chance(Math.min(.12 * S.step, .35))) return null;
   const target = tradeTarget();
@@ -314,7 +311,7 @@ function maybeForcedTrade() {
   return { kicker: 'Niespodziewana wymiana', heading: `${from} oddaje cię w wymianie`, club: target, line: contractLabel(S.contract) };
 }
 
-// Zawodnik na kontrakcie dwustronnym może dostać pełną umowę w klubie macierzystym.
+// A two-way player can be called up to a full contract with the parent NBA club.
 function maybeCallUp() {
   if (!S.twoWay || clubByName(S.club).league !== 'GL') return null;
   const parent = clubByName(S.twoWay);
@@ -326,11 +323,11 @@ function maybeCallUp() {
   return { kicker: 'Z G League do NBA', heading: 'Awans do NBA!', club: parent, line: contractLabel(S.contract) };
 }
 
-// ---------- Decyzje ----------
+// ---------- Decisions ----------
 
 function youthDecision() {
   const home = country().home;
-  // kraje bez własnej ligi w grze trafiają do słabszych akademii w Europie
+  // countries without a league in the game start in weaker European academies
   const pool = home === 'EUR'
     ? CLUBS.filter(c => EUROPEAN_LEAGUES.includes(c.league) && c.level <= 62)
     : CLUBS.filter(c => c.league === home);
@@ -384,7 +381,7 @@ function endOfCycleDecision() {
   };
 }
 
-// Poza NBA mocniejszy klub może wykupić twój kontrakt.
+// Outside the NBA a stronger club can buy out the contract.
 function buyoutDecision() {
   const current = clubByName(S.club);
   const [buyer] = findOffers(1, 0, 6, c => c.level > current.level);
@@ -424,7 +421,7 @@ function nextDecision() {
   return buyoutDecision() || eventDecision() || tradeDecision();
 }
 
-// Losuje wynik i zwraca też miejsce na pasku (0–1), w którym zatrzyma się wskaźnik.
+// Also returns where on the roll bar (0–1) the pointer stops, so the animation lands on the drawn outcome.
 function resolveOutcome(outcomes) {
   const roll = Math.random();
   let edge = 0;
@@ -439,7 +436,7 @@ function resolveOutcome(outcomes) {
   }
 }
 
-// ---------- Symulacja ----------
+// ---------- Simulation ----------
 
 function award(title, kind, { age = S.age, club = S.club } = {}) {
   S.trophies.push({ title, kind, club, age });
@@ -452,14 +449,14 @@ function playSeason(row) {
   const pos = POSITIONS[S.pos];
   const rel = S.ovr - club.level;
 
-  // minuty i mecze zależą od tego, jak bardzo odstajesz od poziomu klubu
+  // minutes and games depend on how far the player is from the club's level
   let share = clamp(.6 + rel * .04, .25, .97) * rand(.88, 1.05);
   if (chance(.1)) share *= rand(.35, .7);
   if (S.rehab) {
     share *= .45;
     S.rehab = false;
   }
-  // poważna kontuzja – o leczeniu zdecydujesz po tym bloku sezonów
+  // serious injury – the player picks the treatment after this block of seasons
   if (!S.pendingInjury && chance(S.age >= 30 ? .06 : .035)) {
     S.pendingInjury = pick(INJURIES);
     share *= .55;
@@ -486,12 +483,11 @@ function playSeason(row) {
   if (club.league === 'NCAA') S.ncaaSeasons += 1;
   if (club.league === 'NBA') S.nbaGames += games;
 
-  // trofea drużynowe
   const before = S.trophies.length;
   const top = Math.max(...CLUBS.filter(c => c.league === club.league).map(c => c.level));
   const gap = top - club.level;
   const titleChance = (gap === 0 ? .38 : gap <= 3 ? .2 : gap <= 6 ? .08 : .015) + (rel > 4 ? .05 : 0);
-  // drużyna gra w finale; pierwszy finał w bloku rozstrzygasz sam w ostatniej akcji
+  // the first final in a block is decided by the player in the last play
   const finalChance = Math.min(.9, titleChance * 1.8);
   if (chance(finalChance)) {
     const winChance = titleChance / finalChance;
@@ -500,8 +496,8 @@ function playSeason(row) {
   }
   if (club.el && chance(club.level >= 76 ? .16 : .08)) award('Euroliga', 'club');
 
-  // nagrody indywidualne; w NBA obowiązuje zasada 65 meczów
-  // (nie dotyczy Meczu Gwiazd, na który się głosuje, ani nagrody dla debiutanta)
+  // individual awards; the NBA 65-game rule applies
+  // (except All-Star, which is voted on, and Rookie of the Year)
   const isNba = club.league === 'NBA';
   if (isNba && games >= L.games * .5) {
     if (ppg >= 18 && chance(.7)) award('All-Star NBA', 'ind');
@@ -526,7 +522,7 @@ function playSeason(row) {
   develop(club);
   S.age += 1;
 
-  // wiek albo limit sezonów w NCAA kończy umowę szkolną
+  // age or the NCAA season limit ends a school deal
   if (!clubAllowed(club)) S.contract.years = Math.min(S.contract.years, 0);
 
   S.peakOvr = Math.max(S.peakOvr, Math.round(S.ovr));
@@ -561,9 +557,9 @@ function playNational() {
   }
 }
 
-// Rozwój: szybki wzrost do ~22 lat, szczyt 25–28, potem spadek.
-// Potencjał (POT) to sufit rozwoju. Młody zawodnik co sezon odrabia część dystansu
-// do swojego POT – szybciej, gdy gra dużo minut. Po 28. roku życia przychodzi spadek.
+// Development: fast growth until ~22, peak at 25–28, then decline.
+// Potential (POT) is the ceiling. Each season a young player closes part of the gap
+// to POT – faster with heavy minutes. After 28 the decline starts.
 function rollPotential() {
   return Math.round(60 + Math.pow(Math.random(), .9) * 36);
 }
@@ -583,7 +579,7 @@ function develop(club) {
   }
   S.ovr = clamp(S.ovr, 35, 97);
 
-  // przełomowy sezon albo zastój przesuwają sufit
+  // a breakout season or stagnation moves the ceiling
   if (a < 25 && rel >= -6 && chance(.07)) {
     const gain = randInt(2, 4);
     S.pot = clamp(S.pot + gain, 55, 99);
@@ -595,7 +591,7 @@ function develop(club) {
   }
 }
 
-// Zmiany OVR z wydarzeń w młodym wieku przesuwają też sufit rozwoju.
+// Event OVR changes at a young age also move the ceiling.
 function changeOvr(delta) {
   S.ovr = clamp(S.ovr + delta, 35, 97);
   if (S.age < 28) S.pot = clamp(S.pot + Math.round(delta / 2), 55, 99);
@@ -618,7 +614,7 @@ function simulateBlock() {
     S.celebrate = [];
     for (let i = 0; i < S.step && S.age < END_AGE; i++) {
       playSeason(row);
-      // szkoła się skończyła w środku bloku – od razu czas na decyzję
+      // school ended mid-block, so the next decision comes right away
       if (!clubAllowed(clubByName(S.club))) break;
     }
     S.simulating = false;
@@ -677,7 +673,7 @@ function injuryDecision() {
   };
 }
 
-// Po drafcie bez wyboru i z wygasłą umową od razu szukamy klubu, bez grania sezonu.
+// Undrafted with an expired deal: look for a club right away instead of playing a season.
 function continueAfterDraftChoice() {
   if (S.contract.years <= 0 && !S.draft) {
     S.decision = contractDecision();
@@ -701,7 +697,7 @@ function choose(index) {
       render();
       return;
     case 'club':
-      // pierwszy, juniorski kontrakt podpisujesz bez negocjacji
+      // the first youth contract is signed without negotiation
       if (S.club && opt.contract && opt.contract.salary > 0 && !opt.twoWay) {
         showNegotiation(opt, index);
         return;
@@ -753,7 +749,7 @@ function choose(index) {
       S.decision = null;
       render();
       const next = reveal ? () => showReveal(reveal, simulateBlock) : simulateBlock;
-      // gdy brak chętnego klubu, wskaźnik i tak musi wylądować na polu odmowy
+      // with no interested club the pointer must still land on the refusal field
       const landing = reveal || roll >= .6 ? roll : .6 + roll * .4;
       showRoll({ title, label: opt.label, outcomes: opt.outcomes, roll: landing }, next);
       return;

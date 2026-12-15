@@ -1,6 +1,4 @@
-// Dane gry: tryby, pozycje i style gry, kraje z flagami, ligi, kluby, wydarzenia.
-
-// ---------- Dane ----------
+// Game data: modes, positions and play styles, countries with flags, leagues, clubs, events.
 
 const MODES = {
   intense: { label: 'Intensywna', step: 1, desc: 'Decyzje co sezon, pełna kontrola nad karierą.' },
@@ -13,8 +11,8 @@ const END_AGE = 40;
 const FIRST_YEAR = 2026;
 const DRAFT_PICKS = 60;
 const NBA_MIN_GAMES = 65;
-// przewidywany numer wyboru w drafcie dla danego OVR
-// skauci NBA patrzą w połowie na obecny poziom, a w połowie na potencjał
+// Projected draft pick for a draft score. NBA scouts weigh the current level and the potential
+// equally, so the score is (OVR + POT) / 2.
 const DRAFT_CENTER = score => 61 - (score - 72) * 4.2;
 
 const POSITIONS = {
@@ -25,8 +23,8 @@ const POSITIONS = {
   C:  { name: 'Środkowy',          x: 68, y: 80, pts: 12, reb: 9.5, ast: 1.8 },
 };
 
-// Style gry są przypisane do pozycji. base to ogólny typ zawodnika, od którego zależą
-// nagrody i rozwój; pts/reb/ast mnożą statystyki, clutch dodaje szansę w akcjach finałowych.
+// Play styles belong to positions. base is the general player type that drives awards and
+// development; pts/reb/ast multiply stats, clutch adds to the chance of each final-play option.
 const STYLES = {
   PG: [
     { id: 'pg-floor',  base: 'playmaker', name: 'Mózg gry',               desc: 'Dużo asyst, dłużej trzyma formę',      pts: .95, reb: .95, ast: 1.4,  clutch: { pass: .18 } },
@@ -83,20 +81,20 @@ const MILESTONES = [
   { id: 'money', badge: '€100M',    title: '€100M zarobków w karierze',     test: () => S.earned >= 1e8 },
 ];
 
-// ---------- Kraje ----------
-// Flagi są uproszczone i rysowane jako SVG 30×20 z prostych kształtów:
-// ['h'|'v', kolor, [waga], ...]  – pasy poziome/pionowe (liczba po kolorze to szerokość pasa)
-// ['c', kolor, x, y, r]          – koło            ['s', kolor, x, y, r]   – gwiazda
-// ['t', kolor, szerokość]        – trójkąt od drzewca
-// ['p', kolor, x, y, w, h]       – prostokąt       ['poly', kolor, [x, y, ...]] – wielokąt
-// ['x', kolor, grubość]          – krzyż skandynawski
-// ['cr', kolor, grubość]         – krzyż na środku ['plus', kolor, x, y, rozmiar, grubość]
-// ['d' | 'd2', kolor, grubość]   – ukośny pas (d: lewy dół → prawa góra, d2: lewa góra → prawy dół)
-// ['uj', x, y, w, h]             – flaga brytyjska w rogu
-// ['hc', kolor, x, y, r]         – dolna połowa koła
+// ---------- Countries ----------
+// Flags are simplified and drawn as 30×20 SVG from basic shapes:
+// ['h'|'v', color, [weight], ...] – horizontal/vertical stripes (a number after a color is its width)
+// ['c', color, x, y, r]           – circle            ['s', color, x, y, r] – star
+// ['t', color, width]             – triangle at the hoist
+// ['p', color, x, y, w, h]        – rectangle         ['poly', color, [x, y, ...]] – polygon
+// ['x', color, thickness]         – Nordic cross
+// ['cr', color, thickness]        – centered cross    ['plus', color, x, y, size, thickness]
+// ['d' | 'd2', color, thickness]  – diagonal band (d: bottom left → top right, d2: top left → bottom right)
+// ['uj', x, y, w, h]              – Union Jack in the canton
+// ['hc', color, x, y, r]          – lower half of a circle
 
-// Kraje z własną ligą w grze albo specjalnie dobranymi ustawieniami.
-// home – liga, w której zaczynasz; callup – OVR potrzebny do kadry; medal – szansa na medal.
+// Countries with their own league in the game or hand-tuned settings.
+// home – starting league; callup – OVR needed for the national team; medal – medal chance.
 const COUNTRY_STATS = {
   POL: { home: 'POL', callup: 62, medal: .05 },
   USA: { home: 'HS',  callup: 82, medal: .75 },
@@ -118,13 +116,13 @@ const COUNTRY_STATS = {
   URU: { home: 'ARG' }, PAR: { home: 'ARG' }, CHI: { home: 'ARG' }, BOL: { home: 'ARG' }, PER: { home: 'ARG' },
 };
 
-// Region decyduje, gdzie zaczynają zawodnicy z krajów bez własnej ligi w grze:
-// E – akademie w Europie, A – licea w USA, F – licea w USA, S – liga australijska, M – liga turecka, O – liga australijska.
+// The region decides where players from countries without a league in the game start:
+// E – European academies, A and F – US high schools, S and O – Australian league, M – Turkish league.
 const REGION_HOME = { E: 'EUR', A: 'HS', F: 'HS', S: 'AUS', M: 'TUR', O: 'AUS' };
 
-// [kod, nazwa, region, siła kadry: 2 – mocna, 1 – słabsza, flaga]
+// [code, name, region, national team tier: 2 – strong, 1 – weaker, flag]
 const COUNTRY_ROWS = [
-  // Europa
+  // Europe
   ['ALB', 'Albania', 'E', 1, [['h', '#e41e20'], ['c', '#000', 15, 10, 4]]],
   ['AND', 'Andora', 'E', 1, [['v', '#10069f', '#fedf00', '#d50032']]],
   ['ARM', 'Armenia', 'M', 1, [['h', '#d90012', '#0033a0', '#f2a800']]],
@@ -177,7 +175,7 @@ const COUNTRY_ROWS = [
   ['GBR', 'Wielka Brytania', 'E', 2, [['uj', 0, 0, 30, 20]]],
   ['ITA', 'Włochy', 'E', 2, [['v', '#009246', '#fff', '#ce2b37']]],
 
-  // Ameryka Północna, Środkowa i Karaiby
+  // North and Central America, Caribbean
   ['ANT', 'Antigua i Barbuda', 'A', 1, [['h', '#ce1126'], ['poly', '#000', [3, 0, 27, 0, 15, 20]], ['poly', '#0072c6', [7.5, 7.5, 22.5, 7.5, 15, 20]], ['poly', '#fff', [10.4, 12.5, 19.6, 12.5, 15, 20]], ['c', '#fcd116', 15, 5, 2.4]]],
   ['BAH', 'Bahamy', 'A', 2, [['h', '#00abc9', '#fae042', '#00abc9'], ['t', '#000', 12]]],
   ['BAR', 'Barbados', 'A', 1, [['v', '#00267f', '#ffc726', '#00267f']]],
@@ -203,7 +201,7 @@ const COUNTRY_ROWS = [
   ['TTO', 'Trynidad i Tobago', 'A', 1, [['h', '#ce1126'], ['d2', '#fff', 9], ['d2', '#000', 6]]],
   ['USA', 'USA', 'A', 2, [['h', '#b22234', '#fff', '#b22234', '#fff', '#b22234', '#fff', '#b22234', '#fff', '#b22234', '#fff', '#b22234', '#fff', '#b22234'], ['p', '#3c3b6e', 0, 0, 12, 10.8]]],
 
-  // Ameryka Południowa
+  // South America
   ['ARG', 'Argentyna', 'A', 2, [['h', '#74acdf', '#fff', '#74acdf'], ['c', '#f6b40e', 15, 10, 2]]],
   ['BOL', 'Boliwia', 'A', 1, [['h', '#d52b1e', '#f9e300', '#007934']]],
   ['BRA', 'Brazylia', 'A', 2, [['h', '#009c3b'], ['poly', '#ffdf00', [3, 10, 15, 2, 27, 10, 15, 18]], ['c', '#002776', 15, 10, 4.2]]],
@@ -217,7 +215,7 @@ const COUNTRY_ROWS = [
   ['URU', 'Urugwaj', 'A', 2, [['h', '#fff', '#0038a8', '#fff', '#0038a8', '#fff', '#0038a8', '#fff', '#0038a8', '#fff'], ['p', '#fff', 0, 0, 11, 11], ['c', '#fcd116', 5.5, 5.5, 2.5]]],
   ['VEN', 'Wenezuela', 'A', 2, [['h', '#ffcc00', '#00247d', '#cf142b']]],
 
-  // Afryka
+  // Africa
   ['ALG', 'Algieria', 'F', 1, [['v', '#006233', '#fff'], ['c', '#d21034', 15, 10, 4.5], ['c', '#fff', 16.3, 10, 3.7], ['s', '#d21034', 17.5, 10, 1.6]]],
   ['ANG', 'Angola', 'F', 2, [['h', '#cc092f', '#000'], ['c', '#ffcb00', 15, 10, 3], ['c', '#cc092f', 15, 10, 2], ['s', '#ffcb00', 15, 10, 1.4]]],
   ['BEN', 'Benin', 'F', 1, [['h', '#fcd116', '#e8112d'], ['p', '#008751', 0, 0, 12, 20]]],
@@ -273,7 +271,7 @@ const COUNTRY_ROWS = [
   ['ZAM', 'Zambia', 'F', 1, [['h', '#198a00'], ['p', '#de2010', 19, 8, 3.6, 12], ['p', '#000', 22.6, 8, 3.7, 12], ['p', '#ef7d00', 26.3, 8, 3.7, 12]]],
   ['ZIM', 'Zimbabwe', 'F', 1, [['h', '#319208', '#ffd200', '#de2010', '#000', '#de2010', '#ffd200', '#319208'], ['t', '#fff', 12], ['s', '#de2010', 4, 10, 2]]],
 
-  // Azja i Bliski Wschód
+  // Asia and the Middle East
   ['AFG', 'Afganistan', 'M', 1, [['v', '#000', '#be0000', '#009900']]],
   ['KSA', 'Arabia Saudyjska', 'M', 1, [['h', '#006c35'], ['p', '#fff', 7, 7, 16, 2], ['p', '#fff', 9, 12, 12, 1]]],
   ['BRN', 'Bahrajn', 'M', 1, [['v', '#fff', 1, '#ce1126', 3]]],
@@ -318,7 +316,7 @@ const COUNTRY_ROWS = [
   ['VIE', 'Wietnam', 'S', 1, [['h', '#da251d'], ['s', '#ffff00', 15, 10, 5]]],
   ['UAE', 'Zjednoczone Emiraty Arabskie', 'M', 1, [['h', '#00732f', '#fff', '#000'], ['p', '#ff0000', 0, 0, 8, 20]]],
 
-  // Australia i Oceania
+  // Australia and Oceania
   ['AUS', 'Australia', 'O', 2, [['h', '#012169'], ['uj', 0, 0, 15, 10], ['s', '#fff', 7.5, 15, 2.6], ['s', '#fff', 23, 4.5, 1.3], ['s', '#fff', 23, 15.5, 1.3], ['s', '#fff', 19.5, 9, 1.2], ['s', '#fff', 26.5, 8, 1.2]]],
   ['FIJ', 'Fidżi', 'O', 1, [['h', '#68bfe5'], ['uj', 0, 0, 15, 10], ['p', '#fff', 19, 6, 7, 8], ['p', '#ce1126', 19, 6, 7, 2]]],
   ['KIR', 'Kiribati', 'O', 1, [['h', '#ce1126', 5, '#fff', 1, '#003f87', 1, '#fff', 1, '#003f87', 1, '#fff', 1, '#003f87', 1], ['c', '#fcd116', 15, 9, 3]]],
@@ -347,10 +345,10 @@ const COUNTRIES = COUNTRY_ROWS
   .map(([code, name, region, tier, flagSpec]) => ({ code, name, region, flagSpec, ...countryDefaults(region, tier), ...COUNTRY_STATS[code] }))
   .sort((a, b) => a.name.localeCompare(b.name, 'pl'));
 
-// Ligi europejskie, z których biorą się akademie dla zawodników z krajów bez własnej ligi w grze.
+// European leagues that supply academies for players from countries without a league in the game.
 const EUROPEAN_LEAGUES = ['ESP', 'TUR', 'GRE', 'ITA', 'GER', 'FRA', 'ABA', 'LTU', 'POL'];
 
-// ---------- Rysowanie flag ----------
+// ---------- Flag drawing ----------
 
 function starPoints(cx, cy, r) {
   const pts = [];
@@ -414,7 +412,7 @@ function flag(code) {
   return flagCache.get(code);
 }
 
-// pay – bazowa pensja za sezon (w euro) dla zawodnika na poziomie klubu
+// pay – base salary per season (in euro) for a player at the club's level
 const LEAGUES = {
   NBA:  { name: 'NBA',               country: 'USA', games: 82, pay: 10e6, title: 'Mistrzostwo NBA' },
   GL:   { name: 'G League',          country: 'USA', games: 50, pay: 60e3, title: 'Mistrzostwo G League' },
@@ -434,7 +432,7 @@ const LEAGUES = {
   ARG:  { name: 'Liga Nacional',     country: 'ARG', games: 38, pay: 100e3, title: 'Mistrzostwo Argentyny' },
 };
 
-// [nazwa, liga, poziom, kolor główny, kolor dodatkowy, gra w Eurolidze, kraj (gdy inny niż ligi)]
+// [name, league, level, main color, second color, plays in EuroLeague, country (when not the league's)]
 const CLUB_ROWS = [
   ['Boston Celtics', 'NBA', 84, '#007a33', '#ffffff'], ['Oklahoma City Thunder', 'NBA', 84, '#007ac1', '#ef3b24'],
   ['Denver Nuggets', 'NBA', 82, '#0e2240', '#fec524'], ['Cleveland Cavaliers', 'NBA', 82, '#860038', '#fdbb30'],
@@ -513,7 +511,7 @@ const CLUB_ROWS = [
   ['Instituto', 'ARG', 55, '#e30613', '#ffffff'], ['Obras Basket', 'ARG', 53, '#1d1d1f', '#ffffff'],
 ];
 
-// Drużyny G League: [nazwa, klub macierzysty w NBA, poziom]. Barwy przejmują od klubu NBA.
+// G League teams: [name, parent NBA club, level]. Colors come from the parent club.
 const G_LEAGUE = [
   ['Austin Spurs', 'San Antonio Spurs', 64], ['Birmingham Squadron', 'New Orleans Pelicans', 62],
   ['Capital City Go-Go', 'Washington Wizards', 61], ['Cleveland Charge', 'Cleveland Cavaliers', 65],
@@ -539,7 +537,7 @@ for (const [name, parent, level] of G_LEAGUE) {
 const CLUBS = CLUB_ROWS.map(([name, league, level, c1, c2, el = false, country, parent = null]) =>
   ({ name, league, level, c1, c2, el, parent, country: country || LEAGUES[league].country }));
 
-// Wydarzenia losowe. d – zmiana OVR, agent – premia do kolejnych ofert.
+// Random events. d – OVR change, agent – bonus to upcoming offers.
 const EVENTS = [
   { id: 'altitude', title: 'Obóz w górach Kolorado', text: 'Trener przygotowania proponuje trzy tygodnie treningów na wysokości 3000 m. Organizm albo zyska ogromną wydolność, albo odmówi posłuszeństwa.',
     options: [

@@ -1,10 +1,9 @@
-// Rysunki trofeów do gabloty i powiadomień.
+// Trophy drawings for the cabinet and notifications.
 
-// ---------- Trofea: rysunki do gabloty ----------
-// Każda nagroda ma własny rysunek 48×48. Gradienty są zdefiniowane raz w <svg id="trophy-defs">.
+// Each award has its own 48×48 drawing. Gradients are defined once in <svg id="trophy-defs">.
 
 const TROPHY_ART = {
-  // złota piłka nad obręczą z siatką na smukłej podstawie
+  // gold ball over a netted rim on a slim base
   nba: `
     <path d="M19 31h10l-2.5 8h-5z" fill="url(#tGold)"/>
     <rect x="14" y="39" width="20" height="6" rx="1.5" fill="url(#tGoldDeep)"/>
@@ -16,7 +15,7 @@ const TROPHY_ART = {
     <path d="M16 13.5h16M24 5.5v16M18.6 7.6q4 5.9 0 11.8M29.4 7.6q-4 5.9 0 11.8" stroke="#8a5a00" stroke-width=".9" fill="none"/>
     <ellipse cx="21" cy="9.6" rx="3" ry="1.5" fill="#fff" opacity=".55"/>`,
 
-  // srebrny puchar z uszami na drewnianej podstawie – mistrzostwa krajowe
+  // silver cup with handles on a wooden base – domestic titles
   cup: `
     <path d="M14 8h-3.5a4.5 4.5 0 0 0 4.5 8.5M34 8h3.5a4.5 4.5 0 0 1-4.5 8.5" fill="none" stroke="url(#tSilver)" stroke-width="2.4"/>
     <path d="M14 5h20v7a10 10 0 0 1-20 0z" fill="url(#tSilver)"/>
@@ -26,7 +25,7 @@ const TROPHY_ART = {
     <rect x="13" y="33" width="22" height="10" rx="1.5" fill="url(#tWood)"/>
     <rect x="18.5" y="36" width="11" height="4" rx=".6" fill="url(#tGold)"/>`,
 
-  // wysoka srebrna waza z pomarańczową gwiazdą – Euroliga
+  // tall silver vase with an orange star – EuroLeague
   euro: `
     <path d="M15 4h18l-2 12q-1.2 6.6-7 7.4-5.8-.8-7-7.4z" fill="url(#tSilver)"/>
     <path d="M18 6.5l1.3 9" stroke="#fff" stroke-width="1.3" opacity=".7"/>
@@ -36,7 +35,7 @@ const TROPHY_ART = {
     <rect x="13" y="36.5" width="22" height="7" rx="1.5" fill="url(#tNavy)"/>
     <rect x="13" y="36.5" width="22" height="1.4" fill="#f26a1b"/>`,
 
-  // złota piłka na schodkowej drewnianej podstawie – NCAA i szkoły
+  // gold ball on a stepped wooden base – NCAA and schools
   ncaa: `
     <rect x="12" y="38" width="24" height="6" rx="1.2" fill="url(#tWood)"/>
     <rect x="15" y="32" width="18" height="6" rx="1" fill="url(#tWood)"/>
@@ -46,7 +45,7 @@ const TROPHY_ART = {
     <path d="M14 16h20M24 6v20M17.3 8.6q5 7.4 0 14.8M30.7 8.6q-5 7.4 0 14.8" stroke="#8a5a00" stroke-width="1" fill="none"/>
     <ellipse cx="20" cy="11" rx="3.4" ry="1.8" fill="#fff" opacity=".5"/>`,
 
-  // złota korona na granatowym postumencie – MVP sezonu
+  // gold crown on a navy pedestal – season MVP
   mvp: `
     <path d="M11 21l3-11 5.5 6.5L24 6l4.5 10.5L34 10l3 11z" fill="url(#tGold)"/>
     <circle cx="14" cy="9.6" r="1.6" fill="url(#tGold)"/><circle cx="24" cy="5.6" r="1.8" fill="url(#tGold)"/><circle cx="34" cy="9.6" r="1.6" fill="url(#tGold)"/>
@@ -55,7 +54,7 @@ const TROPHY_ART = {
     <path d="M16 24h16l2 13H14z" fill="url(#tNavy)"/>
     <rect x="12" y="37" width="24" height="6" rx="1.5" fill="url(#tGoldDeep)"/>`,
 
-  // złota piłka z obręczą na czarnej podstawie – MVP finałów
+  // gold ball with a rim on a black base – Finals MVP
   fmvp: `
     <rect x="13" y="36" width="22" height="8" rx="1.5" fill="#1d1d22"/>
     <rect x="13" y="36" width="22" height="1.6" fill="url(#tGold)"/>
@@ -65,14 +64,14 @@ const TROPHY_ART = {
     <circle cx="24" cy="18" r="13.5" fill="none" stroke="url(#tGold)" stroke-width="1.2" stroke-dasharray="2 2.4"/>
     <ellipse cx="20" cy="12.5" rx="3.6" ry="2" fill="#fff" opacity=".5"/>`,
 
-  // niebiesko-srebrna gwiazda na kolumnie – Mecz Gwiazd
+  // blue and silver star on a column – All-Star
   allstar: `
     <path d="M24 3l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L24 30.1l-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z" fill="url(#tBlue)"/>
     <path d="M24 9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L24 23.5" fill="#fff" opacity=".35"/>
     <rect x="21.5" y="31" width="5" height="6" fill="url(#tSilver)"/>
     <rect x="14" y="37" width="20" height="7" rx="1.5" fill="url(#tNavy)"/>`,
 
-  // drewniana tablica z pięcioma gwiazdkami – piątka sezonu
+  // wooden plaque with five stars – All-League team
   five: `
     <path d="M10 6h28v26l-14 10-14-10z" fill="url(#tWood)"/>
     <path d="M13 9h22v21.5L24 38.5 13 30.5z" fill="url(#tNavy)"/>
@@ -84,7 +83,7 @@ const TROPHY_ART = {
       <path d="M28.5 23.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"/>
     </g>`,
 
-  // niebieski medalion ze złotą błyskawicą – debiutant roku
+  // blue medallion with a gold lightning bolt – Rookie of the Year
   rookie: `
     <rect x="21.5" y="30" width="5" height="7" fill="url(#tSilver)"/>
     <rect x="14" y="37" width="20" height="7" rx="1.5" fill="url(#tNavy)"/>
@@ -92,7 +91,7 @@ const TROPHY_ART = {
     <circle cx="24" cy="17" r="11.5" fill="url(#tBlue)"/>
     <path d="M26.5 6.5L17 19h6l-2 10 9.5-13h-6z" fill="url(#tGold)"/>`,
 
-  // złota piłka w płomieniach – król strzelców
+  // gold ball in flames – scoring leader
   scorer: `
     <path d="M24 2c2 4 9 6 9 14 0 2-.4 3.6-1 5 1.6-1 2.6-3 3-5 2.5 4 1.5 11-3 14H16c-4.5-3-5.5-10-3-14 .4 2 1.4 4 3 5-.6-1.4-1-3-1-5 0-5 5-6 7-9 .6 2 1 3.4 2 4.5.6-3.6.2-6.6 0-9.5z" fill="url(#tFlame)"/>
     <circle cx="24" cy="21" r="8" fill="url(#tGold)"/>
@@ -100,14 +99,14 @@ const TROPHY_ART = {
     <path d="M19 30h10l1.5 6h-13z" fill="url(#tGoldDeep)"/>
     <rect x="13" y="36" width="22" height="8" rx="1.5" fill="#1d1d22"/>`,
 
-  // srebrna tarcza z niebieskim środkiem – obrońca roku
+  // silver shield with a blue center – Defensive Player of the Year
   defense: `
     <path d="M24 3l15 5v10c0 10-6.4 17.4-15 20-8.6-2.6-15-10-15-20V8z" fill="url(#tSilver)"/>
     <path d="M24 7l11 3.6V18c0 7.6-4.6 13.2-11 15.4-6.4-2.2-11-7.8-11-15.4v-7.4z" fill="url(#tBlue)"/>
     <path d="M17.5 19l4.5 4.5 8.5-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="15" y="40" width="18" height="5" rx="1.5" fill="url(#tNavy)"/>`,
 
-  // turkusowy medalion z łukiem podania – lider asyst
+  // teal medallion with a pass arc – assists leader
   assist: `
     <rect x="21.5" y="30" width="5" height="7" fill="url(#tSilver)"/>
     <rect x="14" y="37" width="20" height="7" rx="1.5" fill="url(#tNavy)"/>
@@ -117,7 +116,7 @@ const TROPHY_ART = {
     <path d="M27.5 8.5l5.5 4-5.5 4z" fill="#fff"/>
     <circle cx="15.5" cy="23.5" r="2.6" fill="#f26a1b"/>`,
 
-  // zielony medalion ze strzałką zbiórki – lider zbiórek
+  // green medallion with a rebound arrow – rebounds leader
   rebound: `
     <rect x="21.5" y="30" width="5" height="7" fill="url(#tSilver)"/>
     <rect x="14" y="37" width="20" height="7" rx="1.5" fill="url(#tNavy)"/>
@@ -127,7 +126,7 @@ const TROPHY_ART = {
     <path d="M28 6.5l4.5 3.2-4.5 3.2z" fill="#fff" transform="rotate(10 30 9.7)"/>
     <circle cx="24" cy="17" r="2.6" fill="#f26a1b"/>`,
 
-  // medal na wstążce; kolor krążka podmieniany na złoty, srebrny albo brązowy
+  // medal on a ribbon; the disc color is swapped for gold, silver or bronze
   medal: `
     <path d="M12 2h8l6 16h-8z" fill="#c8102e"/>
     <path d="M36 2h-8l-6 16h8z" fill="#1d4ed8"/>
@@ -136,7 +135,7 @@ const TROPHY_ART = {
     <circle cx="24" cy="30" r="9.5" fill="none" stroke="#0004" stroke-width="1.2"/>
     <path d="M24 23.5l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff" opacity=".55"/>`,
 
-  // fioletowa odznaka-sześciokąt z napisem – kamień milowy (LABEL podmieniany na skrót)
+  // purple hexagon badge – milestone (LABEL is replaced with the short tag)
   mile: `
     <path d="M24 2l18 10v24L24 46 6 36V12z" fill="url(#tPurple)"/>
     <path d="M24 6.5l14 7.8v19.4L24 41.5 10 33.7V14.3z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
@@ -182,8 +181,8 @@ function trophySvg(title, kind, size = 40) {
   return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true">${art}</svg>`;
 }
 
-// Kafelek w gablocie: sam rysunek, nazwa w dymku po najechaniu (albo po dotknięciu na telefonie).
-// mini = mały kafelek w wąskim wierszu tabeli; tam dymek przeglądarki, bo własny zostałby przycięty
+// Cabinet tile: the drawing only, the name shows in a tooltip on hover (or tap on a phone).
+// mini tiles sit in narrow table rows and use the browser's title tooltip, because a custom one would be clipped
 function trophyTile(title, kind, count = 1, { size = 40, fresh = false, mini = false } = {}) {
   const tip = count > 1 ? `${title} ×${count}` : title;
   const tipAttr = mini ? `title="${esc(tip)}"` : `data-tip="${esc(tip)}"`;

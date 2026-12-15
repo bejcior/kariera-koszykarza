@@ -1,9 +1,9 @@
-// Sceny na pełnym ekranie: akcja w finale, negocjacje, losowanie, draft, ogłoszenia.
+// Full-screen scenes: final play, negotiation, roll bar, draft, announcements.
 
-// ---------- Decydująca akcja w finale ----------
+// ---------- Deciding play in a final ----------
 
-// Szansa w ostatniej akcji wynika z OVR: 50 OVR ≈ 20%, 70 ≈ 44%, 85 ≈ 62%, 95 ≈ 74%.
-// Do tego dochodzi trudność akcji i premia stylu gry.
+// Last-play chance comes from OVR: 50 OVR ≈ 20%, 70 ≈ 44%, 85 ≈ 62%, 95 ≈ 74%.
+// Play difficulty and the play-style bonus are added on top.
 function clutchFromOvr(ovr) {
   return clamp(.2 + (ovr - 50) * .012, .1, .8);
 }
@@ -71,7 +71,7 @@ function showClutch(final, done) {
   });
 }
 
-// ---------- Negocjacje kontraktu ----------
+// ---------- Contract negotiation ----------
 
 function showNegotiation(opt, index) {
   const club = clubByName(opt.club);
@@ -130,7 +130,7 @@ function showNegotiation(opt, index) {
   });
 }
 
-// ---------- Animacje: ceremonia draftu i ogłoszenia ----------
+// ---------- Animations: draft ceremony and announcements ----------
 
 const SIM_DELAY = 1100;
 let overlayOpen = false;
@@ -163,8 +163,8 @@ function closeOverlay(done) {
   }, reducedMotion ? 0 : 280);
 }
 
-// Ekran sam znika po `ms`; kliknięcie w dowolne miejsce zamyka go od razu.
-// Cienki pasek na dole pokazuje, ile czasu zostało.
+// The screen closes itself after `ms`; a click anywhere closes it at once.
+// A thin bar at the bottom shows the time left.
 function autoClose(el, ms, done) {
   const time = reducedMotion ? 800 : pace(ms);
   el.querySelector('.ov-box').insertAdjacentHTML('beforeend', `<div class="auto-bar"><b style="animation-duration:${time}ms"></b></div>`);
@@ -197,7 +197,6 @@ function revealCard({ kicker, heading, club, line }) {
     </div>`;
 }
 
-// Wielki puchar zjeżdża na tle obracających się promieni świetlnych.
 function showTrophyReveal({ title, kind, club, line }, done) {
   const el = openOverlay(`
     <div class="confetti">${confetti(['#ffd34d', '#fff1a8', club.c1, club.c2, '#f26a1b'])}</div>
@@ -218,9 +217,8 @@ function showReveal(data, done) {
   autoClose(el, 2200, done);
 }
 
-
-// Pasek z polami o szerokości równej szansom. Wskaźnik odbija się od krawędzi,
-// zwalnia i zatrzymuje w wylosowanym miejscu.
+// Field widths equal the chances. The pointer bounces off the edges,
+// slows down and stops at the pre-drawn spot.
 function showRoll({ title, label, outcomes, roll }, done) {
   const segments = outcomes.map((o, i) => {
     return `<div class="seg-part ${toneOf(o)}" data-seg="${i}" style="flex:${o.p}">
@@ -244,7 +242,7 @@ function showRoll({ title, label, outcomes, roll }, done) {
   const pin = $('#roll-pin');
   const parts = [...el.querySelectorAll('.seg-part')];
   const duration = reducedMotion ? 0 : pace(1000);
-  const travel = 2 + roll;                      // jedno przejście tam i z powrotem + wynik
+  const travel = 2 + roll;                      // one full round trip, then travel to the result
   const start = performance.now();
   let frame = 0;
   let stopped = false;
@@ -286,8 +284,6 @@ function showRoll({ title, label, outcomes, roll }, done) {
   frame = requestAnimationFrame(step);
 }
 
-
-// Małe powiadomienia o trofeach i zmianach potencjału po każdym bloku sezonów.
 function toastHtml(item) {
   if (item.kind === 'info') return `<div class="toast info"><span class="t-icon">✓</span><div><b>${esc(item.title)}</b></div></div>`;
   const year = FIRST_YEAR + item.age - START_AGE;
