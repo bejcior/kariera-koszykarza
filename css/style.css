@@ -394,6 +394,20 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   main>.wrap>section:not(.hidden){flex:1;min-height:0}
   .intro{align-content:center}
 
+  #s-identity:not(.hidden){display:flex;flex-direction:column}
+  .identity h2{margin-bottom:12px}
+  .id-grid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+  .id-grid>div{display:flex;flex-direction:column;min-height:0}
+  .jersey{flex:1 1 0;min-height:80px;max-height:230px;width:100%;margin-bottom:10px}
+  .countries{flex:1 1 0;min-height:0;max-height:none}
+  /* The court keeps its proportions inside whatever height the column has left. */
+  .court-box{flex:1 1 0;min-height:120px;container-type:size;display:grid;place-items:center}
+  .court{height:min(100cqh,100cqw * 1.05);width:min(100cqw,100cqh / 1.05)}
+  .court button{min-width:46px;min-height:36px}
+  .pos-name{margin-top:4px}
+  .arch button{min-height:44px;padding:5px 10px}
+  .id-actions{margin-top:12px}
+
   #s-career:not(.hidden){display:flex;flex-direction:column}
   .board{flex:1;min-height:0;gap:18px;padding:12px 14px;grid-template-columns:clamp(380px,40%,520px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
   /* safety net for rare, very long decisions; tooltips are kept inside by placeTip */
