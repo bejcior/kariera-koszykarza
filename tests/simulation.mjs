@@ -75,15 +75,15 @@ playSeason = row => {
   const age = S.age;
   const before = S.trophies.length;
   const gamesBefore = row.g;
-  if (club.league === 'NBA' && !S.draft && !S.draftTries && age < 23) fail('NBA przed draftem w wieku ' + age);
-  if (club.league === 'NCAA' && (age >= 22 || age < 18)) fail('NCAA w wieku ' + age);
-  if (club.league === 'HS' && age >= 18) fail('liceum w wieku ' + age);
+  if (club.league === 'NBA' && !S.draft && !S.draftTries && age < 23) fail('NBA before the draft at age ' + age);
+  if (club.league === 'NCAA' && (age >= 22 || age < 18)) fail('NCAA at age ' + age);
+  if (club.league === 'HS' && age >= 18) fail('high school at age ' + age);
   playOriginal(row);
   if (club.league === 'NBA') {
     nbaSeasons++;
     const games = row.g - gamesBefore;
     const awards = S.trophies.slice(before).filter(t => t.kind === 'ind' && !['All-Star NBA', 'Debiutant roku NBA'].includes(t.title));
-    if (games < 65 && awards.length) fail('nagroda NBA przy ' + games + ' meczach');
+    if (games < 65 && awards.length) fail('NBA award with ' + games + ' games');
   }
 };
 
@@ -99,7 +99,7 @@ for (let r = 0; r < ${CAREERS}; r++) {
   let guard = 0;
   while (!S.ended && guard++ < 150) {
     const d = S.decision;
-    if (!d || !d.options.length) { fail('brak decyzji w wieku ' + S.age); break; }
+    if (!d || !d.options.length) { fail('no decision at age ' + S.age); break; }
     let i = Math.floor(Math.random() * d.options.length);
     const retire = d.options.findIndex(o => o.type === 'retire');
     // keep playing before 37, retire afterwards
@@ -108,7 +108,7 @@ for (let r = 0; r < ${CAREERS}; r++) {
     sideHtml();
     timelineHtml();
   }
-  if (!S.ended) fail('kariera się nie zakończyła');
+  if (!S.ended) fail('career did not end');
   summaryHtml();
   resultText();
   JSON.parse(JSON.stringify({ ...S, freshRow: null }));
@@ -120,12 +120,12 @@ peaks.sort((a, b) => a - b);
 `;
 
 const result = vm.runInContext(test, context, { filename: 'test' });
-console.log(`Kariery: ${CAREERS}, sezony w NBA: ${result.nbaSeasons}`);
-console.log(`Szczytowy OVR – mediana: ${result.median}, najlepsze 10%: ${result.best}+`);
+console.log(`Careers: ${CAREERS}, NBA seasons: ${result.nbaSeasons}`);
+console.log(`Peak OVR – median: ${result.median}, top 10%: ${result.best}+`);
 
 if (result.errors.length) {
-  console.error(`Błędy (${result.errors.length}):`);
+  console.error(`Errors (${result.errors.length}):`);
   for (const e of [...new Set(result.errors)].slice(0, 20)) console.error(' - ' + e);
   process.exit(1);
 }
-console.log('Wszystkie zasady zachowane ✔');
+console.log('All rules hold ✔');
