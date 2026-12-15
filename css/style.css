@@ -399,7 +399,7 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .id-grid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
   .id-grid>div{display:flex;flex-direction:column;min-height:0}
   .jersey{flex:1 1 0;min-height:80px;max-height:230px;width:100%;margin-bottom:10px}
-  .countries{flex:1 1 0;min-height:0;max-height:none}
+  .countries{flex:1 1 0;min-height:0;max-height:none;align-content:start}
   /* The court keeps its proportions inside whatever height the column has left. */
   .court-box{flex:1 1 0;min-height:120px;container-type:size;display:grid;place-items:center}
   .court{height:min(100cqh,100cqw * 1.05);width:min(100cqw,100cqh / 1.05)}
@@ -411,7 +411,7 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   #s-summary:not(.hidden){display:flex;flex-direction:column;padding:14px}
   #s-summary>*{flex:none}
   .sum-top{margin-bottom:10px}
-  .scard{padding:12px;gap:8px}
+  .scard{padding:10px 12px;gap:6px}
   .scard h2{font-size:22px}
   .scard .row{flex-wrap:nowrap}
   .sum-top .showcase .trophy svg{width:34px;height:34px}
@@ -423,8 +423,9 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .ccard .mini{padding:4px 6px}
   .ccard .mini b{font-size:13px}
   .ccard .club-cups{grid-column:1/-1;justify-content:flex-start}
-  .ccard .club-cups .trophy svg{width:28px;height:28px}
-  .sum-actions{margin-top:10px}
+  .ccard .club-cups .trophy{padding:0 2px}
+  .ccard .club-cups .trophy svg{width:24px;height:24px}
+  .sum-actions{margin-top:8px}
 
   #s-career:not(.hidden){display:flex;flex-direction:column}
   .board{flex:1;min-height:0;gap:18px;padding:12px 14px;grid-template-columns:clamp(380px,40%,520px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
@@ -433,9 +434,9 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   #s-career .note{margin-top:6px;font-size:12px}
   .pcard{gap:10px}
   .board .showcase .trophy svg{width:32px;height:32px}
-  .totals{margin:10px 0 6px}
-  .showcase{padding:4px 0 8px;gap:4px}
-  .decision{padding-top:12px}
+  .totals{margin:8px 0 6px}
+  .showcase{padding:4px 0 6px;gap:4px}
+  .decision{padding-top:8px}
   .decision h2{font-size:20px}
   .decision>p{margin:4px 0 10px;font-size:13px;line-height:1.4}
   .decision .result{font-size:13px;line-height:1.35}
