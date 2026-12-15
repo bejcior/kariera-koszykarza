@@ -514,8 +514,10 @@ function placeTip(e) {
   if (!tile) return;
   const rect = tile.getBoundingClientRect();
   const half = (tile.dataset.tip.length * 7 + 22) / 2;
+  // On desktop the side column scrolls on its own and would clip a tooltip at its edges.
+  const box = tile.closest('#side')?.getBoundingClientRect() ?? { left: 0, right: window.innerWidth };
   const center = rect.left + rect.width / 2;
-  const shift = Math.max(0, half + 8 - center) - Math.max(0, center + half + 8 - window.innerWidth);
+  const shift = Math.max(0, box.left + half + 8 - center) - Math.max(0, center + half + 8 - box.right);
   tile.style.setProperty('--shift', `${shift}px`);
 }
 document.addEventListener('mouseover', placeTip);

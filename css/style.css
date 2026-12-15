@@ -381,3 +381,33 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
 .confetti{position:absolute;inset:-40vh -20vw auto;height:120vh;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;opacity:0;animation:fall linear forwards}
 @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(110vh) rotate(540deg)}}
+
+/* ---------- Desktop: every screen fits the window height ---------- */
+/* Below 600px of height the content can't fit legibly, so the page scrolls as before. */
+@media (min-width:880px) and (min-height:600px){
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  .top{flex:none}
+  main{flex:1;min-height:0;display:flex;padding:14px 0}
+  main>.wrap{flex:1;max-width:1320px;min-height:0;display:flex;flex-direction:column}
+  main>.wrap>section:not(.hidden){flex:1;min-height:0}
+  .intro{align-content:center}
+
+  #s-career:not(.hidden){display:flex;flex-direction:column}
+  .board{flex:1;min-height:0;gap:18px;padding:16px;grid-template-columns:clamp(380px,40%,520px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  /* safety net for rare, very long decisions; tooltips are kept inside by placeTip */
+  #side{min-height:0;overflow:hidden auto}
+  #s-career .note{margin-top:6px;font-size:12px}
+  .pcard{gap:10px}
+  .board .showcase .trophy svg{width:32px;height:32px}
+  .totals{margin:10px 0 6px}
+  .showcase{padding:4px 0 8px;gap:4px}
+  .decision{padding-top:12px}
+  .decision h2{font-size:20px}
+  .decision>p{margin:4px 0 10px;font-size:13px;line-height:1.4}
+  .decision .result{font-size:13px;line-height:1.35}
+  .options{gap:8px}
+  .opt{min-height:0;padding:10px 8px;gap:5px}
+  .outcome{padding:4px 8px;font-size:12px}
+  .opt .badge{width:40px;height:40px;font-size:13px}
+  .ended{padding:12px 0 4px}
+}
