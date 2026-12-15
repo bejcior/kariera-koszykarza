@@ -169,7 +169,7 @@ function sideHtml() {
       <div title="Zbiórki na mecz"><small>RPG</small>${counter('tr', t.g ? t.reb / t.g : 0, 'dec')}</div>
       <div title="Asysty na mecz"><small>APG</small>${counter('ta', t.g ? t.ast / t.g : 0, 'dec')}</div>
     </div>
-    <div class="vitrina">${trophiesHtml(S.trophies) || '<span class="empty">Gablota jest pusta</span>'}</div>
+    <div class="showcase">${trophiesHtml(S.trophies) || '<span class="empty">Gablota jest pusta</span>'}</div>
     <div class="decision">${panel}</div>`;
 }
 
@@ -329,7 +329,7 @@ function summaryHtml() {
     const text = isLight(c.c1) ? '#141414' : '#ffffff';
     return `<div class="ccard" style="color:${text};background:linear-gradient(170deg,${c.c1} 0%,color-mix(in srgb,${c.c1} 45%,#0b0b0d) 100%)">
       ${badge(c)}<strong>${esc(c.name)}</strong>${mini(entry)}
-      ${cups.length ? `<div class="vitrina club-cups">${trophiesHtml(cups, 40)}</div>` : ''}
+      ${cups.length ? `<div class="showcase club-cups">${trophiesHtml(cups, 40)}</div>` : ''}
     </div>`;
   }).join('');
 
@@ -353,13 +353,13 @@ function summaryHtml() {
         <span class="label">Reprezentacja</span>
         <div class="row" style="justify-content:flex-start">${flag(S.country)}<h2 style="font-size:22px">${country().name}</h2></div>
         ${mini(S.nat)}
-        <div class="vitrina" style="border:0;padding:0">${trophiesHtml(nat, 52) || empty}</div>
+        <div class="showcase" style="border:0;padding:0">${trophiesHtml(nat, 52) || empty}</div>
       </div>
       <div class="scard">
         <span class="label">Nagrody indywidualne</span>
-        <div class="vitrina" style="border:0;padding:0;justify-content:flex-start">${trophiesHtml(ind, 52) || empty}</div>
+        <div class="showcase" style="border:0;padding:0;justify-content:flex-start">${trophiesHtml(ind, 52) || empty}</div>
         <span class="label">Kamienie milowe</span>
-        <div class="vitrina" style="border:0;padding:0;justify-content:flex-start">${milestonesHtml() || empty}</div>
+        <div class="showcase" style="border:0;padding:0;justify-content:flex-start">${milestonesHtml() || empty}</div>
       </div>
     </div>
     <div class="clubs">${clubCards}</div>

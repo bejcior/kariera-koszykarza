@@ -79,8 +79,8 @@ main{padding:28px 0 56px}
 .totals{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0 14px;text-align:center}
 .totals small{display:block;font-size:12px;color:var(--mute);font-weight:700}
 .totals b{font-size:18px}
-.vitrina{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px 0 16px;border-bottom:1px solid var(--line)}
-.vitrina .empty{font-size:13px;color:var(--mute);font-weight:700}
+.showcase{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px 0 16px;border-bottom:1px solid var(--line)}
+.showcase .empty{font-size:13px;color:var(--mute);font-weight:700}
 .cup{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:#2a2410;color:var(--gold);border-radius:999px;padding:4px 10px}
 .cup svg{flex:none}
 .cup.ind{background:#1c2433;color:#9cc2ff}
@@ -284,7 +284,7 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
 .scard .cup{font-size:13px;padding:6px 12px}
 .scard .cup svg{width:17px;height:17px}
 
-.vitrina{gap:8px;align-items:flex-end}
+.showcase{gap:8px;align-items:flex-end}
 .trophy{position:relative;display:inline-grid;place-items:center;padding:4px;border-radius:12px;cursor:help;outline:none;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
 .trophy svg{display:block;filter:drop-shadow(0 4px 6px #0008)}
 .trophy:hover,.trophy:focus-visible{transform:translateY(-4px) scale(1.12);background:#ffffff0d}
