@@ -16,7 +16,7 @@ Przeglądarkowy symulator kariery koszykarza (16–40 lat), wzorowany na minigrz
 
 ### Testy
 - Po każdej zmianie logiki uruchamiaj `npm test` (400 losowych karier, sprawdza zasady gry).
-- Do każdej nowej zasady gry dopisz sprawdzenie w tests/symulacja.mjs (tak jak „brak NBA przed draftem” czy „zasada 65 meczów”).
+- Do każdej nowej zasady gry dopisz sprawdzenie w tests/simulation.mjs (tak jak „brak NBA przed draftem” czy „zasada 65 meczów”).
 - Nigdy nie usuwaj ani nie osłabiaj testu tylko po to, żeby przeszedł – najpierw ustal, czy błąd jest w kodzie, czy w teście.
 - Po zmianach wpływających na balans podaj mi liczby przed i po: medianę szczytowego OVR, odsetek karier w NBA, odsetek wybranych w drafcie, średnią liczbę trofeów.
 
@@ -29,7 +29,7 @@ Przeglądarkowy symulator kariery koszykarza (16–40 lat), wzorowany na minigrz
 - Kod ma być przejrzysty i wyglądać ludzko: czytelne nazwy, krótkie funkcje. Komentarze tylko tam, gdzie wyjaśniają „dlaczego” (np. skąd wzór albo próg) – żadnych komentarzy powtarzających to, co widać w kodzie.
 - Bez bundlera, frameworków i nowych bibliotek, chyba że wyraźnie o to poproszę. Zwykłe pliki JS ładowane po kolei w index.html.
 - Gra ma działać po otwarciu index.html z dysku. Nie ładujemy obrazków z zewnątrz – flagi i trofea są rysowane w SVG w kodzie.
-- Nowe treści (kluby, kraje, wydarzenia, nagrody) dodawaj w js/dane.js jako dane, a nie jako warunki rozsiane po logice.
+- Nowe treści (kluby, kraje, wydarzenia, nagrody) dodawaj w js/data.js jako dane, a nie jako warunki rozsiane po logice.
 - Liczby wpływające na rozgrywkę trzymaj jako nazwane stałe z komentarzem, co oznaczają.
 - Zachowaj zgodność zapisu gry: jeśli zmieniasz strukturę stanu S, stare zapisy w localStorage muszą się dalej wczytywać (dodaj numer wersji zapisu i konwersję).
 - Dbaj o dostępność: obsługa klawiaturą, widoczny fokus, opisy aria dla elementów bez tekstu, czytelny kontrast.
@@ -48,15 +48,20 @@ Przeglądarkowy symulator kariery koszykarza (16–40 lat), wzorowany na minigrz
 
 ## Struktura
 
-(Nazwy plików poniżej są z wersji przed przepisaniem kodu na angielski – po zmianie nazw zaktualizuj tę sekcję.)
+Skrypty ładują się w index.html w tej kolejności (każdy korzysta z poprzednich):
 
+- `js/data.js` – tryby (decyzje co 1/2/3 sezony), pozycje PG–C i po 3 style gry na pozycję, 198 krajów z flagami SVG i ustawieniami kadry, ligi, ~150 klubów (NBA 30, G League 30 z klubami macierzystymi, NCAA, licea USA, Europa, Australia, Argentyna), 18 wydarzeń z szansami.
+- `js/trophies.js` – rysunki trofeów (puchar NBA, Euroliga, korona MVP, medale, odznaki kamieni milowych) i kafelki gabloty z dymkami.
+- `js/game.js` – stan kariery `S`, kontrakty, draft, wymiany, decyzje, symulacja sezonu, rozwój OVR/POT.
+- `js/scenes.js` – sceny pełnoekranowe: akcja w finale, negocjacje, pasek losowania, ceremonia draftu, ogłoszenia, powiadomienia.
+- `js/ui.js` – ekrany (start, tożsamość, kariera, podsumowanie), zapis gry w localStorage, skróty klawiszowe, render.
+- `tests/simulation.mjs` – test bez przeglądarki (vm + atrapa DOM).
 
-- `js/dane.js` – tryby (decyzje co 1/2/3 sezony), pozycje PG–C i po 3 style gry na pozycję, 198 krajów z flagami SVG i ustawieniami kadry, ligi, ~150 klubów (NBA 30, G League 30 z klubami macierzystymi, NCAA, licea USA, Europa, Australia, Argentyna), 18 wydarzeń z szansami.
-- `js/trofea.js` – rysunki trofeów (puchar NBA, Euroliga, korona MVP, medale, odznaki kamieni milowych) i kafelki gabloty z dymkami.
-- `js/gra.js` – stan kariery `S`, kontrakty, draft, wymiany, decyzje, symulacja sezonu, rozwój OVR/POT.
-- `js/sceny.js` – sceny pełnoekranowe: akcja w finale, negocjacje, pasek losowania, ceremonia draftu, ogłoszenia, powiadomienia.
-- `js/widok.js` – ekrany (start, tożsamość, kariera, podsumowanie), zapis gry w localStorage, skróty klawiszowe, render.
-- `tests/symulacja.mjs` – test bez przeglądarki (vm + atrapa DOM).
+Kod (nazwy, komentarze, komunikaty testu) jest po angielsku. Po polsku celowo zostają:
+- teksty widoczne dla gracza,
+- klucze localStorage (`kariera-koszykarza-zapis`, `kariera-koszykarza-tempo`) – zmiana skasowałaby zapisane kariery,
+- tytuły trofeów (np. „Król strzelców …”) – trafiają do zapisu, a `trophyArtName` rozpoznaje po nich rysunek,
+- kody ręki rzucającej `P`/`L` – są zapisane w stanie `S`.
 
 ## Najważniejsze mechaniki
 
@@ -70,5 +75,6 @@ Przeglądarkowy symulator kariery koszykarza (16–40 lat), wzorowany na minigrz
 
 ## Uwagi
 
+- Gra jest opublikowana na GitHub Pages: https://bejcior.github.io/kariera-koszykarza/ (repozytorium bejcior/kariera-koszykarza, gałąź main, folder główny).
 - Kluby mają prawdziwe nazwy (z dopiskiem o braku powiązań), bez herbów – zamiast nich inicjały w barwach klubu. Przed publiczną publikacją rozważyć fikcyjne kluby.
-- Pomysły na później: galeria sław zapisanych karier, wyzwanie dnia (wspólne ziarno losowania), fikcyjne kluby z własnymi herbami, hosting na GitHub Pages.
+- Pomysły na później: galeria sław zapisanych karier, wyzwanie dnia (wspólne ziarno losowania), fikcyjne kluby z własnymi herbami.

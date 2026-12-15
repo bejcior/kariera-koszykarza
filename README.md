@@ -4,6 +4,8 @@ Przeglądarkowa gra, w której prowadzisz karierę koszykarza od 16. do 40. roku
 
 ## Uruchomienie
 
+Zagraj online: https://bejcior.github.io/kariera-koszykarza/
+
 Gra nie wymaga instalacji ani serwera – wystarczy otworzyć `index.html` w przeglądarce.
 
 ## Struktura
@@ -11,21 +13,21 @@ Gra nie wymaga instalacji ani serwera – wystarczy otworzyć `index.html` w prz
 ```
 index.html        układ ekranów
 css/style.css     wygląd
-js/dane.js        tryby, pozycje i style gry, kraje z flagami, ligi, kluby, wydarzenia
-js/trofea.js      rysunki trofeów
-js/gra.js         logika: stan kariery, kontrakty, draft, wymiany, symulacja sezonów
-js/sceny.js       sceny na pełnym ekranie: finał, negocjacje, losowanie, draft
-js/widok.js       ekrany, zapis gry, obsługa kliknięć i klawiatury
+js/data.js        tryby, pozycje i style gry, kraje z flagami, ligi, kluby, wydarzenia
+js/trophies.js    rysunki trofeów
+js/game.js        logika: stan kariery, kontrakty, draft, wymiany, symulacja sezonów
+js/scenes.js      sceny na pełnym ekranie: finał, negocjacje, losowanie, draft
+js/ui.js          ekrany, zapis gry, obsługa kliknięć i klawiatury
 tests/            test symulacyjny
 ```
 
-Skrypty to zwykłe pliki JavaScript ładowane po kolei, bez bundlera.
+Skrypty to zwykłe pliki JavaScript ładowane po kolei, bez bundlera. Kod i komentarze są po angielsku, teksty gry po polsku.
 
 ## Testy
 
 ```
 npm test            # 400 karier
-node tests/symulacja.mjs 1000
+node tests/simulation.mjs 1000
 ```
 
 Test rozgrywa losowe kariery bez przeglądarki i sprawdza m.in.:
