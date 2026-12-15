@@ -1,0 +1,9 @@
+{
+  "name": "kariera-koszykarza",
+  "version": "1.0.0",
+  "description": "Przeglądarkowy symulator kariery koszykarza",
+  "private": true,
+  "scripts": {
+    "test": "node tests/symulacja.mjs"
+  }
+}

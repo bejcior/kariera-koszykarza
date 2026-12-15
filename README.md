@@ -1,0 +1,48 @@
+# Kariera koszykarza
+
+Przeglądarkowa gra, w której prowadzisz karierę koszykarza od 16. do 40. roku życia. Tworzysz zawodnika, co kilka sezonów podejmujesz decyzje (transfery, wydarzenia z podanymi szansami, draft NBA, negocjacje kontraktów, akcje w finałach) i obserwujesz, jak wypełnia się oś kariery.
+
+## Uruchomienie
+
+Gra nie wymaga instalacji ani serwera – wystarczy otworzyć `index.html` w przeglądarce.
+
+## Struktura
+
+```
+index.html        układ ekranów
+css/style.css     wygląd
+js/dane.js        tryby, pozycje i style gry, kraje z flagami, ligi, kluby, wydarzenia
+js/trofea.js      rysunki trofeów
+js/gra.js         logika: stan kariery, kontrakty, draft, wymiany, symulacja sezonów
+js/sceny.js       sceny na pełnym ekranie: finał, negocjacje, losowanie, draft
+js/widok.js       ekrany, zapis gry, obsługa kliknięć i klawiatury
+tests/            test symulacyjny
+```
+
+Skrypty to zwykłe pliki JavaScript ładowane po kolei, bez bundlera.
+
+## Testy
+
+```
+npm test            # 400 karier
+node tests/symulacja.mjs 1000
+```
+
+Test rozgrywa losowe kariery bez przeglądarki i sprawdza m.in.:
+
+- czy każda kariera dobiega końca i zawsze jest jakaś decyzja do podjęcia,
+- czy nikt nie trafia do NBA z pominięciem draftu,
+- czy w liceum gra się do 18 lat, a w NCAA od 18 do 22 lat,
+- zasadę 65 meczów dla nagród indywidualnych w NBA,
+- czy zapis gry da się zserializować.
+
+## Sterowanie
+
+- `1`–`9` – wybór opcji
+- `Spacja` / `Enter` – pominięcie animacji
+- `Esc` – powrót z negocjacji
+- przełącznik w nagłówku – tempo animacji (normalne, szybkie, bez animacji)
+
+## Uwaga
+
+Nazwy klubów służą wyłącznie identyfikacji w symulacji. Gra nie jest powiązana z wymienionymi klubami ani przez nie wspierana. Herby klubów zastąpiono inicjałami w barwach klubu.
