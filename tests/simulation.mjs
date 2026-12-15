@@ -1,5 +1,5 @@
 // Test symulacyjny: rozgrywa wiele losowych karier bez przeglądarki i sprawdza zasady gry.
-// Uruchomienie: node tests/symulacja.mjs [liczba karier]
+// Uruchomienie: node tests/simulation.mjs [liczba karier]
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,7 @@ import vm from 'node:vm';
 
 const CAREERS = Number(process.argv[2]) || 400;
 const root = fileURLToPath(new URL('..', import.meta.url));
-const FILES = ['dane.js', 'trofea.js', 'gra.js', 'sceny.js', 'widok.js'];
+const FILES = ['data.js', 'trophies.js', 'game.js', 'scenes.js', 'ui.js'];
 
 // Atrapa strony: tyle, ile potrzebuje kod gry, żeby się uruchomić bez przeglądarki.
 const fakeElement = () => ({

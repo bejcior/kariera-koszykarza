@@ -4,6 +4,6 @@
   "description": "Przeglądarkowy symulator kariery koszykarza",
   "private": true,
   "scripts": {
-    "test": "node tests/symulacja.mjs"
+    "test": "node tests/simulation.mjs"
   }
 }
