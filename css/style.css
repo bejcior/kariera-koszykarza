@@ -58,6 +58,8 @@ main{padding:28px 0 56px}
 .court svg{position:absolute;inset:0;width:100%;height:100%}
 .court button{position:absolute;transform:translate(-50%,-50%);min-width:54px;min-height:44px;border-radius:999px;border:2px solid transparent;background:#1a0f08dd;color:#fff;font-weight:800}
 .court button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.field-gap{margin-top:12px}
+.scard .nat-name{font-size:22px}
 .pos-name{text-align:center;font-size:14px;color:var(--mute);margin-top:8px;min-height:1.5em}
 .id-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-top:22px}
 .id-actions span{font-size:14px;color:var(--mute);margin-right:auto}
@@ -145,6 +147,8 @@ main{padding:28px 0 56px}
   .caret{display:none}
 }
 
+/* groups the cards and the club list, so a phone can scroll them together; elsewhere it adds no box */
+.sum-body{display:contents}
 .sum-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:12px}
 .scard{background:var(--raised);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
 .scard .label{font-size:12px;font-weight:800;color:var(--mute)}
@@ -361,11 +365,12 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
 .sum-actions{gap:10px;flex-wrap:wrap}
 .copy-box{width:100%;min-height:150px;margin-top:12px;font:13px/1.5 Inter,sans-serif;background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px}
 .toast.info{background:linear-gradient(135deg,#0f3a22,#0a1a11);color:var(--good)}
-#overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 30%,#2a1407ee,#050506f2);animation:ovIn .3s ease}
+/* flex + auto margins centre the scene, yet a scene taller than the window still scrolls from its top */
+#overlay{position:fixed;inset:0;z-index:50;display:flex;overflow-y:auto;padding:16px;background:radial-gradient(circle at 50% 30%,#2a1407ee,#050506f2);animation:ovIn .3s ease}
 #overlay.closing{animation:ovOut .28s ease forwards}
 @keyframes ovIn{from{opacity:0}}
 @keyframes ovOut{to{opacity:0}}
-.ov-box{position:relative;width:min(100%,460px);display:grid;justify-items:center;gap:16px;text-align:center;animation:fadeUp .45s cubic-bezier(.2,.8,.2,1)}
+.ov-box{position:relative;margin:auto;width:min(100%,460px);display:grid;justify-items:center;gap:16px;text-align:center;animation:fadeUp .45s cubic-bezier(.2,.8,.2,1)}
 .ov-kicker{font-size:13px;font-weight:800;color:var(--ball)}
 .ov-title{font-size:clamp(26px,6vw,38px)}
 .ov-sad{color:#c9c9d1;max-width:36ch;margin:0}
@@ -412,14 +417,14 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .id-actions{margin-top:12px}
 
   #s-summary:not(.hidden){display:flex;flex-direction:column;padding:14px}
-  #s-summary>*{flex:none}
+  #s-summary>*,.sum-body>*{flex:none}
   .sum-top{margin-bottom:10px}
   .scard{padding:10px 12px;gap:6px}
   .scard h2{font-size:22px}
   .scard .row{flex-wrap:nowrap}
   .sum-top .showcase .trophy svg{width:34px;height:34px}
   /* club tiles go horizontal; a career with very many clubs scrolls only this list */
-  #s-summary>.clubs{flex:0 1 auto;min-height:0;overflow-y:auto;align-content:start;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+  .sum-body>.clubs{flex:0 1 auto;min-height:0;overflow-y:auto;align-content:start;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
   .ccard{grid-template-columns:auto minmax(0,1fr);justify-items:stretch;align-items:center;text-align:left;padding:8px 10px;gap:4px 10px;border-radius:12px}
   .ccard .badge{grid-row:span 2;width:40px;height:40px;font-size:13px}
   .ccard strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -438,7 +443,7 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .pcard{gap:10px}
   .board .showcase .trophy svg{width:32px;height:32px}
   .totals{margin:8px 0 6px}
-  .showcase{padding:4px 0 6px;gap:4px}
+  .showcase{padding:2px 0 4px;gap:4px}
   .decision{padding-top:8px}
   .decision h2{font-size:20px}
   .decision>p{margin:4px 0 10px;font-size:13px;line-height:1.4}
@@ -494,11 +499,190 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .sum-top .showcase .trophy svg{width:28px;height:28px}
   .scard{padding:8px 10px}
   #s-summary{padding:10px}
-  #s-summary>.clubs{gap:6px}
+  .sum-body>.clubs{gap:6px}
   .ccard{padding:5px 8px;gap:3px 8px}
   .ccard .badge{width:34px;height:34px;font-size:12px}
   .ccard .mini{padding:2px 6px}
   .ccard .mini b{font-size:12px}
   .ccard .club-cups .trophy svg{width:20px;height:20px}
   .sum-actions .btn{min-height:42px}
+}
+
+/* ---------- Phone and tablet: every screen fits the window height ---------- */
+/* A phone turned sideways (under 560px of height) can't fit a screen legibly, so the page scrolls as before. */
+@media (max-width:559px){
+  /* the speed switch needs the whole header width, so the name stays only for screen readers */
+  .top b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* the draft pick doesn't fit beside the other tags; the summary still shows it */
+  .pcard .tag.draft{display:none}
+}
+@media (max-width:879px) and (min-height:560px){
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  .top{flex:none}
+  .top .wrap{flex-wrap:nowrap;min-height:44px;gap:8px;padding:0 10px}
+  .tempo button{min-height:36px;padding:4px 10px;font-size:12px}
+  main{flex:1;min-height:0;display:flex;padding:6px 0 4px}
+  /* on a tablet in portrait the phone layout stays a readable column instead of stretching */
+  main>.wrap{flex:1;min-height:0;max-width:640px;display:flex;flex-direction:column;padding:0 10px}
+  main>.wrap>section:not(.hidden){flex:1;min-height:0}
+
+  /* start screen: the picture gets whatever height the text leaves */
+  .intro:not(.hidden){display:flex;flex-direction:column;gap:10px;padding:0}
+  .intro svg{flex:1 1 0;min-height:0;height:auto}
+  .intro>div{flex:none}
+  .intro h1{font-size:28px;margin:4px 0 8px}
+  .intro p{font-size:14px;line-height:1.45;margin:0}
+  .modes{flex-wrap:nowrap;margin:12px 0 4px}
+  .modes button{flex:1;padding:8px 4px;font-size:14px}
+  .mode-desc{font-size:13px}
+  .actions{margin-top:10px;gap:8px}
+  .actions .btn{flex:1 1 auto;padding:8px 16px}
+
+  /* player creation: jersey beside the fields, court beside the play styles, countries fill the rest */
+  #s-identity:not(.hidden){display:flex;flex-direction:column;padding:12px;border-radius:16px}
+  .identity h2{font-size:19px;margin-bottom:8px}
+  .id-grid{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+  .id-grid h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .id-grid>div:nth-child(1){display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 10px;align-items:end}
+  .jersey{grid-row:1/span 2;align-self:center;width:58px;margin:0}
+  .fields{grid-template-columns:1fr 64px;gap:8px}
+  .field input{min-height:40px}
+  .id-grid .field-gap{margin-top:6px}
+  .seg button{min-height:34px}
+  .id-grid>div:nth-child(2){flex:1;min-height:0;display:flex;flex-direction:column}
+  .search{min-height:40px;margin-bottom:6px}
+  .countries{flex:1;min-height:88px;max-height:none;align-content:start}
+  .id-grid>div:nth-child(3){display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 10px;align-items:start}
+  .court-box{grid-row:1/span 2}
+  .court{width:128px}
+  .court button{min-width:40px;min-height:34px;padding:0 4px;font-size:13px}
+  .pos-name{margin:0;text-align:left;font-size:13px}
+  .id-grid>div:nth-child(3) .field-gap{margin-top:2px;text-align:left}
+  .arch{gap:4px}
+  .arch button{min-height:40px;padding:4px 8px}
+  .arch button small{line-height:1.2}
+  .id-actions{margin-top:10px;gap:8px}
+  .id-actions span{flex-basis:100%;font-size:12px}
+  .id-actions .btn{flex:none;min-height:44px;padding:8px 14px;font-size:15px}
+  .id-actions #confirm{flex:1}
+
+  /* career: a compact player card, so the decision is on screen without scrolling */
+  #s-career:not(.hidden){display:flex;flex-direction:column}
+  .tabs{position:static;flex:none;padding:0 0 6px;margin:0}
+  .tabs button{min-height:38px}
+  .board{flex:1;min-height:0;gap:10px;padding:8px 10px;border-radius:16px;grid-template-rows:minmax(0,1fr)}
+  /* safety net for the rare decision that is still too long */
+  #side{min-height:0;overflow:hidden auto}
+  #s-career .note{flex:none;margin-top:4px;font-size:10px;line-height:1.3}
+  .pcard{gap:8px}
+  .ovr{width:52px;height:58px;font-size:24px}
+  .ovr small{font-size:10px}
+  /* tags stay on one line; a long play-style name gets cut with an ellipsis */
+  .pcard .tags{flex-wrap:nowrap;gap:4px;margin-bottom:3px}
+  .pcard .tag{flex:none;white-space:nowrap}
+  .pcard .tag:last-child{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;display:block}
+  .tag{font-size:11px;padding:2px 7px}
+  .club-line{font-size:15px}
+  .deal-line{font-size:11px;margin-top:2px}
+  .pc-right{font-size:11px}
+  .pc-right b{font-size:17px;margin-bottom:2px}
+  .totals{margin:6px 0 2px;line-height:1.25}
+  .totals b{font-size:15px}
+  .totals small{font-size:11px}
+  .showcase{padding:4px 0 6px;gap:4px}
+  .board .showcase .trophy svg{width:26px;height:26px}
+  .decision{padding-top:8px}
+  .decision h2{font-size:18px}
+  .decision>p{font-size:13px;line-height:1.4;margin:2px 0 8px}
+  .decision .result{font-size:13px;line-height:1.35}
+  .hint{margin:-2px 0 6px}
+  /* decision cards become rows: badge on the left, the deal on the right */
+  #side .options{grid-template-columns:1fr;gap:6px}
+  #side .opt{grid-template-columns:auto minmax(0,1fr) auto;justify-items:start;align-items:center;text-align:left;min-height:0;padding:6px 10px;gap:0 10px;line-height:1.2}
+  #side .opt>*{grid-column:2}
+  #side .opt .badge{grid-column:1;grid-row:1/span 3;width:38px;height:38px;font-size:12px}
+  #side .opt .deal{grid-column:3;grid-row:1/span 3;max-width:9em;text-align:center}
+  #side .opt strong{font-size:15px}
+  #side .opt.event{display:flex;flex-wrap:wrap;gap:4px 6px}
+  #side .opt.event strong{flex-basis:100%;margin:0}
+  #side .opt.event .outcome{flex:1 1 130px;width:auto}
+
+  .timeline{display:flex;flex-direction:column;min-height:0;gap:2px}
+  .timeline>*{flex:none}
+  .timeline>.rows{flex:1;min-height:0;overflow-y:auto;container-type:size;gap:1px}
+  .rows>.trow{--row-h:clamp(16px,(100cqh - (var(--rows) - 1) * 1px - 1px) / var(--rows),40px);height:var(--row-h);min-height:0;padding-block:0;line-height:1.2;font-size:clamp(11px,calc(6px + var(--row-h) / 5),13px)}
+  .rows>.trow .age{height:min(28px,calc(var(--row-h) - 4px))}
+  .rows>.trow .o{height:min(24px,calc(var(--row-h) - 4px))}
+  .rows>.trow .row-cups svg{width:auto;height:min(18px,calc(var(--row-h) - 4px))}
+  .trow.head{min-height:18px}
+  .trow.nat{margin-top:4px;padding-top:4px;min-height:28px}
+  .tnote{margin:2px 4px 0;font-size:10px;line-height:1.3}
+  .rows .seasons{margin-top:-2px}
+
+  /* summary: there is more than one screen of it, so the cards and clubs scroll together
+     inside the frame while the buttons stay at the bottom */
+  #s-summary:not(.hidden){display:flex;flex-direction:column;padding:10px;border-radius:16px}
+  #s-summary>*{flex:none}
+  #s-summary>.sum-body{display:block;flex:1 1 0;min-height:0;overflow-y:auto}
+  .sum-top{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .sum-top>.scard:first-child{grid-column:1/-1}
+  .scard{padding:10px;gap:6px;border-radius:12px}
+  .scard h2{font-size:20px}
+  .scard .nat-name{font-size:16px}
+  .scard .row{flex-wrap:nowrap;gap:8px}
+  .scard .ovr{width:52px;height:58px}
+  .scard .pc-right{font-size:10px}
+  .scard .pc-right b{font-size:15px}
+  .mini{padding:6px 4px;gap:2px}
+  .mini b{font-size:13px}
+  .mini small{font-size:10px}
+  .facts{font-size:12px;gap:2px}
+  .scard .flag{width:30px;height:20px}
+  .sum-top .showcase .trophy svg{width:26px;height:26px}
+  .sum-top .showcase .trophy{padding:2px}
+  .sum-body>.clubs{grid-template-columns:1fr;gap:6px}
+  .ccard{grid-template-columns:auto minmax(0,1fr);justify-items:stretch;align-items:center;text-align:left;padding:6px 10px;gap:2px 10px;border-radius:12px}
+  .ccard .badge{grid-row:span 2;width:36px;height:36px;font-size:12px}
+  .ccard strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ccard .mini{padding:3px 6px}
+  .ccard .club-cups{grid-column:1/-1;justify-content:flex-start}
+  .ccard .club-cups .trophy svg{width:22px;height:22px}
+  .sum-actions{margin-top:8px;flex-wrap:nowrap}
+  .sum-actions .btn{flex:1;padding:8px 10px;font-size:15px;white-space:nowrap}
+  .copy-box{flex:none;min-height:96px;margin-top:8px}
+}
+
+/* Scenes on a phone: options stacked as rows, smaller headings */
+@media (max-width:879px){
+  #overlay{padding:12px}
+  .ov-box{gap:12px}
+  .ov-title{font-size:24px}
+  .ov-sad{font-size:14px}
+  .scoreboard{gap:12px;padding:8px 12px}
+  .scoreboard b{font-size:28px}
+  .clutch{grid-template-columns:1fr;gap:6px}
+  .clutch .opt{grid-template-columns:minmax(0,1fr) auto;justify-items:start;align-items:center;text-align:left;padding:8px 12px;gap:2px 10px}
+  .clutch .opt>*{grid-column:1}
+  .clutch .opt .outcome{grid-column:2;grid-row:1/span 3;width:auto;flex-direction:column;align-items:center;gap:0}
+  .trophy-stage{width:200px;height:180px}
+}
+/* Low phones (iPhone SE, small Android): a full career still fits the timeline with 15px rows */
+@media (max-width:879px) and (min-height:560px) and (max-height:700px){
+  .rows>.trow{--row-h:clamp(15px,(100cqh - (var(--rows) - 1) * 1px - 2px) / var(--rows),40px)}
+  /* an empty cabinet only says so; on a low phone that line goes to the decision instead */
+  .board .showcase:has(.empty){display:none}
+  .ovr{height:52px}
+  .totals{margin:4px 0 2px}
+  .decision h2{font-size:17px}
+  .decision>p{font-size:12.5px;margin:2px 0 6px}
+  #side .options{gap:5px}
+  #side .opt{padding:5px 10px}
+  #side .opt .badge{width:34px;height:34px}
+  .id-grid{gap:8px}
+  .id-grid>div:nth-child(2){min-height:132px}
+  .field input{min-height:38px}
+  .seg button{min-height:32px}
+  .arch button{min-height:0;padding:3px 8px;gap:0}
+  .arch button b{font-size:12.5px}
+  .arch button small{font-size:10.5px;line-height:1.15}
 }

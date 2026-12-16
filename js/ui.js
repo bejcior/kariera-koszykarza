@@ -357,6 +357,7 @@ function summaryHtml() {
   const empty = '<span class="mute" style="font-size:13px;font-weight:700">Gablota jest pusta</span>';
 
   return `
+    <div class="sum-body">
     <div class="sum-top">
       <div class="scard">
         <span class="label">Kariera zakończona</span>
@@ -370,7 +371,7 @@ function summaryHtml() {
       </div>
       <div class="scard">
         <span class="label">Reprezentacja</span>
-        <div class="row" style="justify-content:flex-start">${flag(S.country)}<h2 style="font-size:22px">${country().name}</h2></div>
+        <div class="row" style="justify-content:flex-start">${flag(S.country)}<h2 class="nat-name">${country().name}</h2></div>
         ${mini(S.nat)}
         <div class="showcase" style="border:0;padding:0">${trophiesHtml(nat, 52) || empty}</div>
       </div>
@@ -382,6 +383,7 @@ function summaryHtml() {
       </div>
     </div>
     <div class="clubs">${clubCards}</div>
+    </div>
     <div class="sum-actions"><button class="btn" data-act="copy">Kopiuj wynik</button><button class="btn ghost" data-act="restart">Zagraj ponownie</button></div>
     ${copyFallback ? `<textarea class="copy-box" readonly aria-label="Wynik kariery do skopiowania">${esc(copyFallback)}</textarea>` : ''}`;
 }
