@@ -465,3 +465,40 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .tnote{margin-top:4px;font-size:11px}
   .rows .seasons{margin-top:-2px}
 }
+
+/* Low laptop windows (e.g. 1280×720 minus the browser bars): every block gives back a few pixels,
+   so a full career and the longest decisions still fit without scrolling inside. */
+@media (min-width:880px) and (min-height:600px) and (max-height:700px){
+  .top .wrap{min-height:44px}
+  .top b{font-size:19px}
+  .tempo button{min-height:28px}
+  main{padding:6px 0 2px}
+  .board{padding:10px 12px;gap:14px}
+  #s-career .note{margin-top:3px;font-size:11px}
+  .ovr{height:64px}
+  .totals{margin:6px 0 4px}
+  .totals b{font-size:16px}
+  .board .showcase .trophy svg{width:26px;height:26px}
+  .decision{padding-top:6px}
+  .decision h2{font-size:18px}
+  .decision>p{margin:2px 0 8px}
+  .opt{padding:8px 6px;gap:4px}
+  .opt .badge{width:34px;height:34px;font-size:12px}
+  .rows>.trow{--row-h:clamp(15px,(100cqh - (var(--rows) - 1) * 2px - 1px) / var(--rows),42px)}
+  .trow.head{min-height:16px}
+  .trow.nat{margin-top:4px;padding-top:4px;min-height:26px}
+  .tnote{margin-top:2px}
+  .sum-top{margin-bottom:8px;gap:8px}
+  .scard h2{font-size:20px}
+  .scard .mini{padding:6px}
+  .sum-top .showcase .trophy svg{width:28px;height:28px}
+  .scard{padding:8px 10px}
+  #s-summary{padding:10px}
+  #s-summary>.clubs{gap:6px}
+  .ccard{padding:5px 8px;gap:3px 8px}
+  .ccard .badge{width:34px;height:34px;font-size:12px}
+  .ccard .mini{padding:2px 6px}
+  .ccard .mini b{font-size:12px}
+  .ccard .club-cups .trophy svg{width:20px;height:20px}
+  .sum-actions .btn{min-height:42px}
+}
