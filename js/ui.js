@@ -173,6 +173,20 @@ function sideHtml() {
     <div class="decision">${panel}</div>`;
 }
 
+// The side panel is rebuilt as a whole, which screen readers don't announce;
+// a short summary of what changed goes to a separate live region instead.
+function careerAnnouncement() {
+  if (S.ended) return 'Twoja kariera dobiegła końca.';
+  if (S.simulating) return `${S.note ? S.note + '. ' : ''}Symulacja: ${simLabel()}.`;
+  if (!S.decision) return '';
+  return `${S.note ? S.note + '. ' : ''}${S.decision.title}. Opcji do wyboru: ${S.decision.options.length}.`;
+}
+
+function announce(text) {
+  const box = $('#announce');
+  if (text && box.textContent !== text) box.textContent = text;
+}
+
 // A number that counts from its previous value to the new one when it changes.
 function counter(key, value, format) {
   return `<b data-k="${key}" data-v="${value}" data-f="${format}">${formatValue(value, format)}</b>`;
@@ -472,6 +486,7 @@ function render() {
     setHtml($('#timeline'), timelineHtml());
     renderTabs();
     animateCounters();
+    announce(careerAnnouncement());
     saveGame();
   }
   if (screen === 'summary') setHtml($('#s-summary'), summaryHtml());

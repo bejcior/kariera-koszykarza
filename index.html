@@ -71,7 +71,7 @@
     <div class="kicker">Minigra koszykarska</div>
     <h1>Zbuduj swoją koszykarską karierę</h1>
     <p>Wybierz pochodzenie, podejmuj kluczowe decyzje i pozwól, żeby los poprowadził cię przez wyjątkową karierę pełną trofeów, statystyk i ważnych momentów.</p>
-    <div class="modes" id="modes"></div>
+    <div class="modes" id="modes" role="group" aria-label="Tryb gry"></div>
     <div class="mode-desc" id="mode-desc"></div>
     <div class="actions"><button class="btn" data-act="toIdentity">Rozpocznij karierę</button><button class="btn ghost hidden" data-act="continue" id="continue"></button></div>
   </div>
@@ -93,7 +93,7 @@
         <label class="field">Numer<input id="f-num" inputmode="numeric" maxlength="2" value="23" autocomplete="off"></label>
       </div>
       <div class="field" style="margin-top:12px">Ręka rzucająca
-        <div class="seg" id="hand">
+        <div class="seg" id="hand" role="group" aria-label="Ręka rzucająca">
           <button type="button" data-hand="L">Lewa</button>
           <button type="button" data-hand="P" aria-pressed="true">Prawa</button>
         </div>
@@ -101,13 +101,13 @@
 
     </div>
     <div>
-      <h3>Narodowość</h3>
+      <h3 id="h-country">Narodowość</h3>
       <input class="search" id="f-country" placeholder="Szukaj kraju" autocomplete="off" aria-label="Szukaj kraju">
-      <div class="countries" id="countries"></div>
+      <div class="countries" id="countries" role="group" aria-labelledby="h-country"></div>
     </div>
     <div>
       <h3>Pozycja</h3>
-      <div class="court-box"><div class="court" id="court">
+      <div class="court-box"><div class="court" id="court" role="group" aria-label="Pozycja na boisku">
         <svg viewBox="0 0 100 105" preserveAspectRatio="none" aria-hidden="true">
           <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8">
             <rect x="3" y="3" width="94" height="99"/>
@@ -122,7 +122,7 @@
       </div></div>
       <div class="pos-name" id="pos-name"></div>
       <div class="field" style="margin-top:12px">Styl gry
-        <div class="arch" id="arch"></div>
+        <div class="arch" id="arch" role="group" aria-label="Styl gry"></div>
       </div>
     </div>
   </div>
@@ -150,6 +150,7 @@
 </div></main>
 
 <div id="toasts" aria-live="polite"></div>
+<div id="announce" class="sr-only" aria-live="polite"></div>
 <div id="overlay" class="hidden" role="dialog" aria-modal="true" aria-live="polite"></div>
 
 <script src="js/data.js"></script>
