@@ -79,4 +79,4 @@ Kod (nazwy, komentarze, komunikaty testu) jest po angielsku. Po polsku celowo zo
 
 - Gra jest opublikowana na GitHub Pages: https://bejcior.github.io/kariera-koszykarza/ (repozytorium bejcior/kariera-koszykarza, gałąź main, folder główny).
 - Kluby mają prawdziwe nazwy (z dopiskiem o braku powiązań), bez herbów – zamiast nich inicjały w barwach klubu. Przed publiczną publikacją rozważyć fikcyjne kluby.
-- Pomysły na później: galeria sław zapisanych karier, wyzwanie dnia (wspólne ziarno losowania), fikcyjne kluby z własnymi herbami.
+- Pomysły na później: fikcyjne kluby z własnymi herbami.
