@@ -397,7 +397,8 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   body{display:flex;flex-direction:column;height:100vh;height:100dvh}
   .top{flex:none}
   .top .wrap{min-height:52px}
-  main{flex:1;min-height:0;display:flex;padding:8px 0 4px}
+  /* clip so the 10px fade-in of a new screen does not flash a page scrollbar */
+  main{flex:1;min-height:0;display:flex;overflow:clip;padding:8px 0 4px}
   main>.wrap{flex:1;max-width:1320px;min-height:0;display:flex;flex-direction:column}
   main>.wrap>section:not(.hidden){flex:1;min-height:0}
   .intro{align-content:center}
@@ -443,7 +444,7 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .pcard{gap:10px}
   .board .showcase .trophy svg{width:32px;height:32px}
   .totals{margin:8px 0 6px}
-  .showcase{padding:2px 0 4px;gap:4px}
+  .showcase{padding:4px 0 6px;gap:4px}
   .decision{padding-top:8px}
   .decision h2{font-size:20px}
   .decision>p{margin:4px 0 10px;font-size:13px;line-height:1.4}
@@ -521,7 +522,8 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .top{flex:none}
   .top .wrap{flex-wrap:nowrap;min-height:44px;gap:8px;padding:0 10px}
   .tempo button{min-height:36px;padding:4px 10px;font-size:12px}
-  main{flex:1;min-height:0;display:flex;padding:6px 0 4px}
+  /* clip so the 10px fade-in of a new screen does not flash a page scrollbar */
+  main{flex:1;min-height:0;display:flex;overflow:clip;padding:6px 0 4px}
   /* on a tablet in portrait the phone layout stays a readable column instead of stretching */
   main>.wrap{flex:1;min-height:0;max-width:640px;display:flex;flex-direction:column;padding:0 10px}
   main>.wrap>section:not(.hidden){flex:1;min-height:0}
@@ -589,7 +591,7 @@ section:not(.hidden){animation:fadeUp .4s cubic-bezier(.2,.8,.2,1)}
   .totals{margin:6px 0 2px;line-height:1.25}
   .totals b{font-size:15px}
   .totals small{font-size:11px}
-  .showcase{padding:4px 0 6px;gap:4px}
+  .showcase{padding:2px 0 4px;gap:4px}
   .board .showcase .trophy svg{width:26px;height:26px}
   .decision{padding-top:8px}
   .decision h2{font-size:18px}
