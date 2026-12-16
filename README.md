@@ -40,13 +40,21 @@ Test rozgrywa losowe kariery bez przeglądarki i sprawdza m.in.:
 
 ## Wygląd
 
-Na komputerze każdy ekran mieści się w oknie przeglądarki bez przewijania strony (oś kariery zagęszcza wiersze, gdy sezonów jest dużo). Na telefonie karta zawodnika i oś kariery są w osobnych zakładkach.
+Każdy ekran mieści się w oknie przeglądarki bez przewijania strony – na komputerze (także na niskich laptopach, np. 1280×720) i na telefonie trzymanym pionowo. Oś kariery zagęszcza wiersze, gdy sezonów jest dużo. Na telefonie karta zawodnika i oś kariery są w osobnych zakładkach, a podsumowanie przewija się w swojej ramce, z przyciskami zawsze na dole. Telefon obrócony poziomo ma zwykły, przewijany układ.
+
+## Dostępność
+
+- cała gra działa z klawiatury, fokus jest widoczny i po każdym wyborze zostaje w sensownym miejscu (po zmianie ekranu trafia na jego nagłówek),
+- sceny pełnoekranowe (negocjacje, losowanie, draft, finał) zatrzymują fokus w sobie, a po zamknięciu oddają go tam, skąd przyszedł,
+- czytnik ekranu dostaje komunikat o każdej nowej decyzji, symulacji i końcu kariery; grupy przycisków mają etykiety,
+- napisy na kolorach klubów i ramkach OVR mają kontrast co najmniej 4,5:1 (kolor tekstu wybierany automatycznie).
 
 ## Sterowanie
 
 - `1`–`9` – wybór opcji
 - `Spacja` / `Enter` – pominięcie animacji
 - `Esc` – powrót z negocjacji
+- `Tab` / `Shift+Tab` – przechodzenie między przyciskami
 - przełącznik w nagłówku – tempo animacji (normalne, szybkie, bez animacji)
 
 ## Uwaga
