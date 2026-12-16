@@ -65,11 +65,11 @@ main{padding:28px 0 56px}
 .board{display:grid;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px}
 @media(min-width:880px){.board{grid-template-columns:minmax(0,330px) minmax(0,1fr);padding:20px}}
 .pcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
-.ovr{display:grid;place-items:center;width:64px;height:72px;border-radius:12px;font:400 30px/1 "Archivo Black",sans-serif;color:#fff;text-align:center}
+.ovr{display:grid;place-items:center;width:64px;height:72px;border-radius:12px;font:400 30px/1 "Archivo Black",sans-serif;color:#fff;text-align:center;text-shadow:0 1px 3px #0007}
 .ovr small{display:block;font:800 11px Inter,sans-serif;opacity:.85;margin-bottom:2px}
 .bronze{background:linear-gradient(160deg,#f28a2e,#b4470d)}
-.silver{background:linear-gradient(160deg,#c3ccd9,#6f7b8e)}
-.gold{background:linear-gradient(160deg,#ffd34d,#d18b00);color:#2b1a00}
+.silver{background:linear-gradient(160deg,#8f9aab,#525c6d)}
+.gold{background:linear-gradient(160deg,#ffd34d,#d18b00);color:#2b1a00;text-shadow:none}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;background:var(--raised);border-radius:999px;padding:3px 9px}
 .tag.pos{background:#7a1e36}
@@ -161,7 +161,7 @@ main{padding:28px 0 56px}
 .ccard{border-radius:16px;padding:16px 12px;display:grid;justify-items:center;gap:8px;text-align:center;color:#fff}
 .ccard .badge{width:56px;height:56px;font-size:16px;box-shadow:0 0 0 3px #0003}
 .ccard strong{font-size:15px}
-.ccard .mini{width:100%;background:#0006}
+.ccard .mini{width:100%;background:#0006;color:#fff}
 .ccard .mini small{color:#fffb}
 .sum-actions{display:flex;justify-content:flex-end;margin-top:16px}
 

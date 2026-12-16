@@ -41,12 +41,27 @@ function initials(name) {
 }
 
 function badge(club) {
-  return `<span class="badge" style="background:${club.c1};color:${club.c2};box-shadow:inset 0 0 0 2px ${club.c2}55">${esc(initials(club.name))}</span>`;
+  return `<span class="badge" style="background:${club.c1};color:${readableOn(club.c1, club.c2)};box-shadow:inset 0 0 0 2px ${club.c2}55">${esc(initials(club.name))}</span>`;
 }
 
-function isLight(hex) {
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-  return r * .299 + g * .587 + b * .114 > 160;
+// WCAG contrast ratio of two #rrggbb colours (1 = identical, 21 = black on white).
+function contrast(a, b) {
+  const luminance = hex => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map(v => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
+    return .2126 * r + .7152 * g + .0722 * b;
+  };
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + .05) / (dark + .05);
+}
+
+// Text keeps the preferred colour (e.g. the club's second colour) when it is readable on the background
+// – 4.5:1, the WCAG minimum for small text – and otherwise falls back to white or near-black.
+const MIN_TEXT_CONTRAST = 4.5;
+
+function readableOn(bg, preferred = '#ffffff') {
+  if (contrast(bg, preferred) >= MIN_TEXT_CONTRAST) return preferred;
+  return contrast(bg, '#ffffff') >= contrast(bg, '#141414') ? '#ffffff' : '#141414';
 }
 
 function ovrClass(v) {
@@ -57,8 +72,8 @@ function ovrClass(v) {
 
 function ovrColor(v) {
   if (v >= 80) return '#c98f00';
-  if (v >= 70) return '#6f7b8e';
-  return '#c4560f';
+  if (v >= 70) return '#66717f';
+  return '#b8500e';
 }
 
 function marketValue(ovr, age) {

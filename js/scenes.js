@@ -217,7 +217,7 @@ function revealCard({ kicker, heading, club, line }) {
     <div class="confetti">${confetti([club.c1, club.c2, '#f26a1b', '#ffffff'])}</div>
     <div class="ov-kicker">${esc(kicker)}</div>
     <h2 class="ov-title">${esc(heading)}</h2>
-    <div class="reveal" style="--c1:${club.c1};--c2:${club.c2}">
+    <div class="reveal" style="--c1:${club.c1};--c2:${club.c2};color:${readableOn(club.c1)}">
       <div class="reveal-badge">${badge(club)}</div>
       <strong>${esc(club.name)}</strong>
       <span>${LEAGUES[club.league].name}</span>

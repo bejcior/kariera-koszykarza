@@ -248,9 +248,9 @@ function timelineHtml() {
     const clickable = !pending && row.seasons?.length;
     const attrs = clickable ? `data-row="${i}" role="button" tabindex="0" aria-expanded="${open}" title="Pokaż sezon po sezonie"` : '';
     return `<div class="trow done ${cls} ${clickable ? 'click' : ''} ${open ? 'open' : ''}" ${attrs}>
-      <span class="age" style="background:${c.c1};color:${c.c2}">${row.age}</span>
+      <span class="age" style="background:${c.c1};color:${readableOn(c.c1, c.c2)}">${row.age}</span>
       <span class="cname">${badge(c)}<span>${esc(c.name)}</span>${rowTrophies(row)}${clickable ? '<i class="caret">▸</i>' : ''}</span>
-      <span class="o" style="background:${ovrColor(row.ovr)}">${row.ovr}</span>
+      <span class="o" style="background:${ovrColor(row.ovr)};color:${readableOn(ovrColor(row.ovr))}">${row.ovr}</span>
       ${statCells(row, pending, `row${i}`, S.rows[i - 1])}
     </div>${open ? seasonsHtml(row) : ''}`;
   }).join('');
@@ -261,7 +261,7 @@ function timelineHtml() {
     const label = kind === 'draft' ? 'Draft NBA…' : kind === 'injury' ? 'Leczenie kontuzji…' : kind === 'event' ? 'Decyzja kariery…' : 'Wybór klubu…';
     const ovr = Math.round(S.ovr);
     current = `<div class="trow now"><span class="age" style="background:#34343c">${S.age}</span><span class="cname"><span>${label}</span></span>
-      <span class="o" style="background:${ovrColor(ovr)}">${ovr}</span><span></span><span></span><span></span><span></span></div>`;
+      <span class="o" style="background:${ovrColor(ovr)};color:${readableOn(ovrColor(ovr))}">${ovr}</span><span></span><span></span><span></span><span></span></div>`;
   }
 
   const next = S.simulating ? S.rows[S.rows.length - 1].age + S.step : S.age + S.step;
@@ -345,7 +345,7 @@ function summaryHtml() {
   const clubCards = clubs.map(entry => {
     const c = clubByName(entry.name);
     const cups = S.trophies.filter(t => t.kind === 'club' && t.club === entry.name);
-    const text = isLight(c.c1) ? '#141414' : '#ffffff';
+    const text = readableOn(c.c1);
     return `<div class="ccard" style="color:${text};background:linear-gradient(170deg,${c.c1} 0%,color-mix(in srgb,${c.c1} 45%,#0b0b0d) 100%)">
       ${badge(c)}<strong>${esc(c.name)}</strong>${mini(entry)}
       ${cups.length ? `<div class="showcase club-cups">${trophiesHtml(cups, 40)}</div>` : ''}
