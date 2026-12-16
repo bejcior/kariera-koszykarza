@@ -421,7 +421,45 @@ function animateCounters() {
   });
 }
 
+// ---------- Keyboard focus ----------
+
+// Re-rendering replaces buttons, which would drop focus to <body>. We remember the focused control
+// by its data attributes and give focus back to its new copy, possibly a few renders later
+// (a chosen card comes back only after the season simulation).
+const FOCUS_ATTRS = ['act', 'key', 'i', 'row', 'tab', 'hand'];
+let focusTarget = null;
+
+function focusSelector(el) {
+  const parts = FOCUS_ATTRS.filter(a => el.dataset[a] !== undefined).map(a => `[data-${a}="${CSS.escape(el.dataset[a])}"]`);
+  return parts.length ? parts.join('') : null;
+}
+
+function rememberFocus() {
+  const el = document.activeElement;
+  if (el && el !== document.body && $('#app').contains(el)) focusTarget = focusSelector(el);
+}
+
+function restoreFocus() {
+  const active = document.activeElement;
+  if (!focusTarget || overlayOpen || (active && active !== document.body)) return;
+  const fallback = focusTarget.includes('"choose"') ? '#side .opt' : null;
+  const el = $(`#app ${focusTarget}`) || (fallback && $(fallback));
+  if (!el) return;
+  el.focus({ preventScroll: true });
+  focusTarget = null;
+}
+
+// After a screen change focus goes to the new screen's heading, so keyboard and screen-reader users start at its top.
+function focusScreen() {
+  focusTarget = null;
+  const heading = $('main section:not(.hidden) :is(h1, h2)');
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+}
+
 function render() {
+  rememberFocus();
   $('#s-intro').classList.toggle('hidden', screen !== 'intro');
   $('#s-identity').classList.toggle('hidden', screen !== 'identity');
   $('#s-career').classList.toggle('hidden', screen !== 'career');
@@ -438,6 +476,7 @@ function render() {
   }
   if (screen === 'summary') setHtml($('#s-summary'), summaryHtml());
   renderTempo();
+  restoreFocus();
 }
 
 // Swap content only when the HTML really changed, to avoid rebuilding the DOM (and losing focus).
@@ -576,7 +615,10 @@ $('#app').addEventListener('click', e => {
   const before = screen;
   actions[btn.dataset.act](btn.dataset.key, Number(btn.dataset.i));
   render();
-  if (screen !== before) window.scrollTo(0, 0);
+  if (screen !== before) {
+    window.scrollTo(0, 0);
+    focusScreen();
+  }
 });
 
 // Shortcuts: 1–9 pick an option, Space/Enter skips an animation, Esc leaves the negotiation.
@@ -596,6 +638,7 @@ document.addEventListener('keydown', e => {
       return;
     }
     if (e.key === ' ' || e.key === 'Enter') {
+      if (e.target.closest('#overlay button')) return;
       e.preventDefault();
       const skip = ov.querySelector('[data-ov=skip]');
       if (skip) skip.click();

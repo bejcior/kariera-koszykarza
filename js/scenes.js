@@ -96,7 +96,9 @@ function showNegotiation(opt, index) {
     </div>
     <button class="btn ghost" data-ov="back">Wróć do ofert</button>`);
 
-  el.querySelector('[data-ov=back]').onclick = () => closeOverlay();
+  // the cards stay on screen, so they lose the highlight of the pick
+  el.querySelector('[data-ov=back]').onclick = () => closeOverlay(() =>
+    document.querySelectorAll('#side .opt').forEach(o => o.classList.remove('picked', 'dim')));
   el.querySelectorAll('[data-tier]').forEach(button => {
     button.onclick = () => {
       const t = tiers[Number(button.dataset.tier)];
@@ -140,13 +142,35 @@ function wait(ms) {
   return new Promise(resolve => overlayTimers.push(setTimeout(resolve, reducedMotion ? 0 : pace(ms))));
 }
 
+// Scenes chain into each other (final → roll bar → trophy), so the control to return to
+// is captured only when the first one opens.
+let overlayReturn = null;
+
 function openOverlay(html) {
+  if (!overlayOpen) {
+    rememberFocus();
+    overlayReturn = focusTarget;
+  }
   overlayOpen = true;
   const el = $('#overlay');
   el.onclick = null;
-  el.innerHTML = `<div class="ov-box">${html}</div>`;
+  el.innerHTML = `<div class="ov-box" tabindex="-1">${html}</div>`;
   el.classList.remove('hidden', 'closing');
+  // the page under the scene can't be reached with Tab or by a screen reader
+  $('.top').inert = true;
+  $('main').inert = true;
+  focusOverlay(el);
   return el;
+}
+
+// Points the dialog's name at its heading and puts focus on its first button (or the box itself).
+function focusOverlay(el) {
+  const title = el.querySelector('.ov-title');
+  if (title) {
+    title.id = title.id || 'ov-heading';
+    el.setAttribute('aria-labelledby', title.id);
+  }
+  (el.querySelector('.ov-box button') || el.querySelector('.ov-box')).focus({ preventScroll: true });
 }
 
 function closeOverlay(done) {
@@ -159,7 +183,11 @@ function closeOverlay(done) {
     el.classList.add('hidden');
     el.innerHTML = '';
     overlayOpen = false;
+    $('.top').inert = false;
+    $('main').inert = false;
+    focusTarget = overlayReturn;
     if (done) done();
+    restoreFocus();
   }, reducedMotion ? 0 : 280);
 }
 
@@ -264,6 +292,7 @@ function showRoll({ title, label, outcomes, roll }, done) {
     result.textContent = o.label;
     result.className = `roll-result done ${toneOf(o)}`;
     el.querySelector('[data-ov=skip]').remove();
+    focusOverlay(el);
     autoClose(el, 1100, done);
   };
 
@@ -342,6 +371,7 @@ async function showDraft(result, done) {
         <h2 class="ov-title">Draft dobiegł końca</h2>
         <p class="ov-sad">Padło ${DRAFT_PICKS} nazwisk, ale nie twoje. Wracasz do gry i możesz spróbować za rok.</p>`;
     }
+    focusOverlay(el);
     autoClose(el, result.pick ? 2600 : 2200, done);
   };
   el.querySelector('[data-ov=skip]').onclick = e => {
